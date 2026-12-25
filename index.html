@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OakShelf: a clean, modern ebook reader for Android</title>
+<meta name="description" content="A clean, modern ebook reader for Android. No wall of settings, no messy library: add your EPUB and TXT files and the page already looks right.">
+<link rel="canonical" href="https://oakshelfapp.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3B94D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OakShelf">
+<meta property="og:title" content="OakShelf: a clean, modern ebook reader for Android">
+<meta property="og:description" content="No wall of settings. No messy library. Just your books.">
+<meta property="og:url" content="https://oakshelfapp.github.io/">
+<meta property="og:image" content="https://oakshelfapp.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Reading shouldn’t feel like work beside the OakShelf home screen on a phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://oakshelfapp.github.io/#website",
+      "url": "https://oakshelfapp.github.io/",
+      "name": "OakShelf",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "OakShelf",
+      "url": "https://oakshelfapp.github.io/",
+      "image": "https://oakshelfapp.github.io/og.png",
+      "description": "A calm, simple ebook reader for Android that opens your own EPUB, TXT, PDF, MOBI, AZW3, FB2 and comic files.",
+      "screenshot": "https://oakshelfapp.github.io/img/home.webp",
+      "applicationCategory": "BooksApplication",
+      "operatingSystem": "Android 8.0 or later",
+      "inLanguage": ["en", "vi"]
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans.woff) format("woff");font-weight:200 800;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--bg:#FFFDFA;--ink:#22150D;--soft:#62544A;--line:#E8DED3;--gold:#F3B94D;--brick:#96432A;--accent:#96432A;--walnut:#2A1810;--cream:#FFF3E2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,dl,dd,fieldset{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{text-wrap:balance;letter-spacing:-.035em;font-weight:800;line-height:1.03}
+h1{font-size:clamp(2.625rem,1.4rem + 4.6vw,5rem)}
+h2{font-size:clamp(2.125rem,1.4rem + 3vw,3.75rem)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.band{padding-left:max(5vw,20px,env(safe-area-inset-left));padding-right:max(5vw,20px,env(safe-area-inset-right))}
+.wrap{max-width:1180px;margin-inline:auto}
+section.band{padding-block:clamp(72px,9vw,128px)}
+.lead{margin-top:22px;font-size:clamp(1.125rem,1rem + .45vw,1.3125rem);line-height:1.55;color:var(--soft);max-width:31em}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:12px;z-index:9}
+.phone{border-radius:9.5%/4.4%;border:7px solid #17100C;background:#17100C;box-shadow:0 34px 60px -22px #2a120699}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+
+.hero{background:var(--gold);overflow:hidden}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1875rem;text-decoration:none;min-height:44px}
+nav{display:flex}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:14px;font-weight:700;font-size:.9375rem;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:last-child{padding-right:0}
+.hero .split{align-items:start}
+.pitch{padding-block:clamp(36px,7vw,104px) clamp(12px,6vw,96px)}
+.hero .lead{color:#3F2A18}
+.soon{display:inline-block;margin-top:32px;padding:16px 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800}
+.show{margin:clamp(8px,2vw,28px) auto 0;width:min(100%,390px);height:clamp(600px,56vw,720px)}
+
+.stage{position:relative;overflow:hidden;border-radius:28px;background:#F7EDE0;height:clamp(560px,54vw,680px)}
+.stage .phone{position:absolute;width:min(60%,300px);left:50%;top:56px;transform:translateX(-50%)}
+.ticks{margin-top:34px;border-top:1px solid var(--line)}
+.ticks li{padding-block:17px;border-bottom:1px solid var(--line);color:var(--soft)}
+.ticks b{display:block;color:var(--ink);font-size:1.125rem}
+
+.shelves{background:var(--brick);color:#fff;overflow:hidden}
+.shelves .lead{color:#FFE3D3;max-width:36em}
+.sort{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,64px)}
+.files{background:#fff;color:#222;font:15px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 26px 50px -20px #0008;transform:rotate(-2.5deg)}
+.files li{padding:12px 14px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}
+.files li:nth-child(even){background:#F0F2F4}
+.files li:first-child{background:linear-gradient(#6F8BA6,#3C5670);color:#fff;font-weight:700}
+.pair{display:flex;align-items:flex-start;justify-content:center;gap:clamp(12px,2vw,28px);height:clamp(400px,40vw,480px);overflow:hidden;padding-inline:8px;margin-bottom:calc(-1*clamp(44px,5vw,68px));border-bottom:1px solid #ffffff59}
+.pair .phone{width:min(48%,290px)}
+.pair .phone+.phone{margin-top:52px}
+.shelves .trip{padding-top:clamp(36px,4vw,52px)}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px);margin-top:clamp(44px,5vw,68px)}
+.trip b{display:block;font-size:1.25rem;line-height:1.3;margin-bottom:6px}
+.shelves .trip li{color:#FFE3D3}.shelves .trip b{color:#fff}
+
+.vow{background:var(--walnut);color:var(--cream)}
+.vow .lead,.vow .ticks li{color:#E6D3C0}
+.vow .ticks b{color:var(--gold)}
+.vow .ticks,.vow .ticks li{border-color:#ffffff2e}
+.vow .phone{border-color:#5A4032}
+.calibre{background:var(--gold)}
+.calibre .lead,.calibre .ticks li{color:#3F2A18}
+.calibre .ticks,.calibre .ticks li{border-color:#22150d40}
+.calibre .stage{background:#FFE3A8;height:auto;padding-top:56px}
+.calibre .phone{position:static;transform:none;margin-inline:auto;width:min(66%,320px);border-bottom:0;border-radius:9.5% 9.5% 0 0/6.3% 6.3% 0 0}
+.stage .flow{aspect-ratio:648/1440;background:#CBC5B3;color:#271D12;padding:36px 22px;font:1.0625rem/1.6 Literata,Georgia,serif}
+.flow p+p{margin-top:.8em}
+.flow .pull{display:grid;justify-items:center;gap:2px;margin-block:26px!important;font:600 .875rem/1.4 Jakarta,system-ui,sans-serif}
+.flow .pull span{font-size:1.25rem}
+.flow .next{font-size:1.375rem;font-weight:700;line-height:1.3}
+
+.split .long{width:min(100%,330px);margin-inline:auto}
+.note{margin-top:16px;font-size:.9375rem;color:var(--soft);max-width:60em}
+.more{background:#F7EDE0}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,60px)}
+.points dt{font-weight:800;font-size:1.1875rem;line-height:1.35}
+.points dd{margin-top:6px;color:var(--soft)}
+.comfort{--p:#CBC5B3;--t:#271D12;background:var(--p);color:var(--t);transition:background-color .35s,color .35s}
+.comfort:has(#sepia:checked){--p:#CBC5B3;--t:#271D12}
+.comfort:has(#black:checked){--p:#0D0B09;--t:#B59A80}
+.comfort:has(#green:checked){--p:#C1C7BD;--t:#182216}
+.comfort:has(#white:checked){--p:#FAF9F6;--t:#333333}
+.comfort:has(#gray:checked){--p:#C6C6C6;--t:#202020}
+.comfort:has(#sage:checked){--p:#AFBCA6;--t:#141D11}
+.comfort:has(#tan:checked){--p:#C4B08F;--t:#22170B}
+.comfort:has(#blue-gray:checked){--p:#BCC7D1;--t:#17212B}
+.comfort:has(#dark-brown:checked){--p:#2B2119;--t:#CDB79C}
+.comfort:has(#dark-gray:checked){--p:#262626;--t:#BDBDBD}
+.comfort .lead{color:inherit}
+.comfort blockquote{margin:clamp(36px,5vw,60px) 0;font:clamp(1.25rem,1rem + 1.25vw,1.875rem)/1.65 Literata,Georgia,serif;max-width:32em}
+.comfort blockquote p+p{margin-top:.7em}
+.comfort fieldset{border:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;max-width:820px}
+.comfort legend{font-weight:700;padding:0 0 14px}
+.comfort label{position:relative;display:grid;place-items:center;height:52px;border-radius:12px;background:var(--c);color:var(--k);font-weight:700;cursor:pointer;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 40%,transparent)}
+.comfort input{appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:pointer}
+.comfort label:has(:checked){box-shadow:0 0 0 3px var(--p),0 0 0 6px var(--t)}
+.comfort input:focus-visible{outline:3px dashed var(--t);outline-offset:9px}
+
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,88px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding-block:20px;font-weight:700;font-size:1.0625rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;font-weight:400;color:var(--accent)}
+[open]>summary::after{content:"–"}
+details p{padding-bottom:22px;color:var(--soft);max-width:42em}
+footer{background:var(--walnut);color:var(--cream);padding-block:32px max(32px,env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+footer .links{display:flex;gap:24px}
+footer .links a{display:flex;align-items:center;min-height:44px;color:var(--cream);font-weight:700}
+footer p{color:#CDB49A;font-size:.875rem;max-width:48em}
+@media(max-width:860px){
+  .split,.sort,.faq{grid-template-columns:minmax(0,1fr)}
+  .pitch{padding-bottom:0}
+  .show{height:600px}
+  .stage{height:680px}
+  .pair{height:470px}
+  .trip,.points{grid-template-columns:minmax(0,1fr);gap:26px}
+  .files{width:min(100%,520px);margin-inline:auto}
+}
+@media(max-width:600px){
+  nav a:not(.keep){display:none}
+  nav a{padding-inline:9px}
+  .show{width:min(86%,330px);height:540px}
+  .stage{margin-inline:-8px;height:540px}
+  .stage .phone{width:min(66%,250px)}
+  .files li:nth-child(n+7){display:none}
+  .pair{height:440px}
+  .pair .phone{width:min(82%,290px)}
+  .pair .phone:first-child{display:none}
+  .pair .phone+.phone{margin-top:0}
+  .comfort fieldset{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.comfort{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero band">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36">OakShelf</a>
+      <nav aria-label="Main">
+        <a class="keep" href="#library">Library</a>
+        <a href="#private">Private shelves</a>
+        <a href="#reading">Reading</a>
+        <a href="#calibre">Calibre</a>
+        <a class="keep" href="#questions">Questions</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap split">
+    <div class="pitch">
+      <h1>Reading shouldn’t feel like work</h1>
+      <p class="lead">You wanted ten quiet minutes with a book, not menus and folders. Open OakShelf and your book is right there. One tap and you’re back on the page you left.</p>
+      <p class="soon">Coming soon to Google Play</p>
+    </div>
+    <div class="show">
+      <img class="phone" src="img/home.webp" alt="OakShelf home screen: the current book, favorites and recently added books, all with covers" width="648" height="1440" fetchpriority="high">
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="band" id="settings">
+    <div class="wrap split">
+      <div>
+        <h2>You came to read, not to configure</h2>
+        <p class="lead">An evening spent on fonts and margins is an evening not reading. Your first book opens with a readable font, roomy lines and a soft page.</p>
+        <ul class="ticks">
+          <li><b>What you change most, on one sheet</b>Brightness, theme, text size, font, and scroll or pages.</li>
+          <li><b>You see it as you touch it</b>The page changes behind the sheet. There is no Apply button.</li>
+          <li><b>The rest stays out of sight</b>Spacing, margins and reading tools have their own page for when you want them.</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <img class="phone" src="img/reading.webp" alt="A reading page in OakShelf with one short sheet for brightness, theme, text size, font and reading style" width="648" height="1440" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="band shelves" id="library">
+    <div class="wrap">
+      <h2>Where did that book go?</h2>
+      <p class="lead">Books collected from everywhere turn into a pile of odd file names. Add the whole folder at once, sort it into shelves, and find any book in seconds.</p>
+      <div class="sort">
+        <ul class="files" aria-label="Example of a messy book folder"><li>/Download/Books/new</li><li>the_wind_in_the_willows(1).epub</li><li>Wind in the Willows - K. Grahame [v2].epub</li><li>austen-pride_FINAL.epub</li><li>pg2680.epub</li><li>truyen kieu.epub</li><li>A.Study.in.Scarlet.1887.epub</li><li>sherlock 02.epub</li><li>lamp_ferry_full(2).txt</li></ul>
+        <div class="pair"><img class="phone" src="img/library.webp" alt="OakShelf library: search, all books, unsorted books and your own shelves" width="648" height="1440" loading="lazy"><img class="phone" src="img/shelf.webp" alt="A shelf in OakShelf with covers, authors and how much of each book is read" width="648" height="1440" loading="lazy"></div>
+      </div>
+      <ul class="trip">
+        <li><b>Every book gets a cover</b>If the file has none, OakShelf makes one from the title and author.</li>
+        <li><b>One book, one shelf</b>New books wait in Unsorted until you place them. Series and genres are there if you like them.</li>
+        <li><b>The same file won’t pile up</b>Add it again and OakShelf tells you it is already on your shelf.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band vow" id="private">
+    <div class="wrap split">
+      <div>
+        <h2>Some books are nobody else’s business</h2>
+        <p class="lead">People borrow your phone, or glance over your shoulder. Keep those books on private shelves, where only you can open them.</p>
+        <ul class="ticks">
+          <li><b>Nothing gives them away</b>No button or label in your library shows that private shelves exist.</li>
+          <li><b>Locked with a PIN or your fingerprint</b>They lock again soon after you leave the app.</li>
+          <li><b>Out of sight everywhere else</b>Private books stay off Home, All books and search.</li>
+        </ul>
+      </div>
+      <img class="phone long" src="img/private.webp" alt="Private shelves in OakShelf, in the dark look, with a lock button at the top" width="648" height="1440" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band" id="reading">
+    <div class="wrap split">
+      <div>
+        <h2>Don’t break the spell between chapters</h2>
+        <p class="lead">The chapter ends on a cliffhanger, and you have to stop and hunt for the next one. In OakShelf you just keep going.</p>
+        <ul class="ticks">
+          <li><b>Pull up for the next chapter</b>Scroll to the end, pull, and the story goes on. Prefer turning pages? That works too.</li>
+          <li><b>No endless dragging through the contents</b>Long lists are split into pages and open at the chapter you’re on.</li>
+          <li><b>Chapters in plain text files</b>OakShelf finds them in a TXT, so even that has a contents page.</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="phone flow" role="img" aria-label="Illustration: the end of one chapter, the words Pull up for the next chapter, and the start of the next chapter">
+          <p>The lamp went out. In the dark, something heavy touched the side of the boat.</p>
+          <p>“Don’t move,” said the ferryman.</p>
+          <p class="pull"><span>↑</span>Pull up for the next chapter</p>
+          <p class="next">What the Bell Said</p>
+          <p>It rang once, far out on the water, where there had never been a bell.</p>
+          <p>She counted to ten. Then she reached for the oar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band comfort" id="comfort">
+    <div class="wrap">
+      <h2>Easy on the eyes at 2 a.m.</h2>
+      <p class="lead">A bright page is hard to look at after dark. These colors are dimmed by day and low in contrast at night. Pick one and this page changes with it.</p>
+      <blockquote>
+        <p>The rain had stopped by the time she reached the river, but the ferryman was still under his roof, mending a net by the light of one lamp.</p>
+        <p>“You are late,” he said, without looking up.</p>
+      </blockquote>
+      <fieldset>
+        <legend>The ten page colors in the app</legend>
+        <label style="--c:#CBC5B3;--k:#271D12"><input type="radio" name="color" id="sepia" aria-label="Sepia" title="Sepia" checked>Aa</label>
+        <label style="--c:#0D0B09;--k:#B59A80"><input type="radio" name="color" id="black" aria-label="Black" title="Black">Aa</label>
+        <label style="--c:#C1C7BD;--k:#182216"><input type="radio" name="color" id="green" aria-label="Green" title="Green">Aa</label>
+        <label style="--c:#FAF9F6;--k:#333333"><input type="radio" name="color" id="white" aria-label="White" title="White">Aa</label>
+        <label style="--c:#C6C6C6;--k:#202020"><input type="radio" name="color" id="gray" aria-label="Gray" title="Gray">Aa</label>
+        <label style="--c:#AFBCA6;--k:#141D11"><input type="radio" name="color" id="sage" aria-label="Sage" title="Sage">Aa</label>
+        <label style="--c:#C4B08F;--k:#22170B"><input type="radio" name="color" id="tan" aria-label="Tan" title="Tan">Aa</label>
+        <label style="--c:#BCC7D1;--k:#17212B"><input type="radio" name="color" id="blue-gray" aria-label="Blue gray" title="Blue gray">Aa</label>
+        <label style="--c:#2B2119;--k:#CDB79C"><input type="radio" name="color" id="dark-brown" aria-label="Dark brown" title="Dark brown">Aa</label>
+        <label style="--c:#262626;--k:#BDBDBD"><input type="radio" name="color" id="dark-gray" aria-label="Dark gray" title="Dark gray">Aa</label>
+      </fieldset>
+    </div>
+  </section>
+
+
+  <section class="band calibre" id="calibre">
+    <div class="wrap split">
+      <div>
+        <h2>For everyone with a Calibre library</h2>
+        <p class="lead">You spent years collecting and tagging those books. Getting them onto your phone shouldn’t mean cables and copied folders.</p>
+        <ul class="ticks">
+          <li><b>Straight from your computer</b>Turn on Calibre’s Content server and connect over your home Wi-Fi.</li>
+          <li><b>Browse it the way you sorted it</b>By author, series, tag or newest, or search the whole library.</li>
+          <li><b>Pick many books at once</b>OakShelf marks the ones you already have. Other OPDS servers work too.</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <img class="phone" src="img/add.webp" alt="Add books screen in OakShelf: choose files, add a folder, or add from Calibre" width="648" height="1005" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="band more" id="features">
+    <div class="wrap">
+      <h2>There when you want more</h2>
+      <dl class="points">
+        <div><dt>Highlights, notes and bookmarks</dt><dd>Find them again on the book’s page, or export them to a file.</dd></div>
+        <div><dt>Read aloud</dt><dd>Your phone’s own voices, with the screen off and a sleep timer.</dd></div>
+        <div><dt>Translate as you read</dt><dd>Tap a word or select a sentence. Works offline once the language is downloaded.</dd></div>
+        <div><dt>Sync, if you want it</dt><dd>Your place and notes on every device, through your own Google Drive.</dd></div>
+        <div><dt>Light and dark</dt><dd>The whole app has a warm look for the day and one for the night.</dd></div>
+        <div><dt>No account needed</dt><dd>Books stay on your device, and the app never asks for access to all your files.</dd></div>
+      </dl>
+      <p class="note" style="margin-top:44px">Opens EPUB, TXT, PDF, MOBI, AZW3, FB2, CBZ and ZIP without DRM. OakShelf does not sell or supply books.</p>
+      <p class="note">Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0).</p>
+    </div>
+  </section>
+
+  <section class="band" id="questions">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <div>
+        <details open><summary>When can I install OakShelf?</summary><p>It is being prepared for Google Play now. The link will appear on this page when it is ready.</p></details>
+        <details><summary>Is OakShelf free?</summary><p>Yes, supported by ads outside the reading page. OakShelf Pro is a one-time purchase that removes them.</p></details>
+        <details><summary>Can I read without an internet connection?</summary><p>Yes. Books are stored on your device. You only need a connection for things like sync, or to download a language or a font.</p></details>
+        <details><summary>Does it open books bought from a store?</summary><p>Only if the file has no DRM. Most store purchases are locked to the store’s own app.</p></details>
+        <details><summary>Which languages is the app in?</summary><p>English and Vietnamese. Your books can be in other languages.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36" loading="lazy">OakShelf</a>
+    <p>OakShelf screens show a sample library. Google Play, Google Drive and Android are trademarks of Google LLC. © 2026 OakShelf</p>
+    <p class="links"><a href="privacy.html">Privacy Policy</a> <a href="mailto:oakshelf.app@gmail.com">Contact</a></p>
+  </div>
+</footer>
+</body>
+</html>
