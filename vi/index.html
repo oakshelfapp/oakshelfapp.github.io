@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OakShelf: app đọc truyện EPUB, TXT trên Android</title>
+<meta name="description" content="Đọc file EPUB, TXT có sẵn trong máy. OakShelf tự tìm chương trong truyện dài, nhớ chỗ đang đọc và không cần mạng. Sắp có trên Android.">
+<link rel="canonical" href="https://oakshelfapp.github.io/vi/">
+<link rel="alternate" hreflang="en" href="https://oakshelfapp.github.io/">
+<link rel="alternate" hreflang="vi" href="https://oakshelfapp.github.io/vi/">
+<link rel="alternate" hreflang="x-default" href="https://oakshelfapp.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFE7DA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OakShelf">
+<meta property="og:title" content="OakShelf: app đọc truyện EPUB, TXT trên Android">
+<meta property="og:description" content="Không cài đặt rối rắm. Không thư viện lộn xộn. Chỉ có sách của bạn.">
+<meta property="og:url" content="https://oakshelfapp.github.io/vi/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://oakshelfapp.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo OakShelf và dòng chữ Where reading feels easy, bên cạnh là điện thoại đang mở trang chủ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://oakshelfapp.github.io/#website",
+      "url": "https://oakshelfapp.github.io/",
+      "name": "OakShelf",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "OakShelf",
+      "url": "https://oakshelfapp.github.io/",
+      "image": "https://oakshelfapp.github.io/og.png",
+      "description": "Ứng dụng đọc sách đơn giản cho Android, mở file EPUB, TXT, PDF, MOBI, AZW3, FB2 và truyện tranh của bạn.",
+      "screenshot": "https://oakshelfapp.github.io/img/home.webp",
+      "applicationCategory": "BooksApplication",
+      "operatingSystem": "Android 8.0 or later",
+      "inLanguage": ["en", "vi"]
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1F1712;--soft:#5E5249;--line:#D9CDBC;--accent:#7B4A32;--gut:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right));--vh:100svh;--pad:clamp(28px,5.5svh,64px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#EFE7DA;color:var(--ink);font:1.0625rem/1.5 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:600;text-wrap:balance}
+h2{font-size:clamp(2rem,1.1rem + 2.3vw,3.5rem);line-height:1.08;letter-spacing:-.03em;word-spacing:.05em}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:9}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1.0625rem;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:30px;flex:none}
+.wrap{width:100%;max-width:max(1240px,70vw);margin-inline:auto}
+
+.phone{display:block;position:relative;flex:none;width:var(--w);padding:calc(var(--w)*.024);border-radius:calc(var(--w)*.145);background:#17110D;box-shadow:inset 0 0 0 1px #ffffff2b,0 40px 70px -34px #3a251480}
+.phone>img,.phone>video,.phone>.page{border-radius:calc(var(--w)*.122)}
+
+/* Sections: a ground, a few words, one picture. */
+section,.last{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+section{padding:var(--pad) var(--gut);overflow:clip;--w:min(19vw,calc(var(--vh)*.375),370px)}
+.last{--line:#CFC0AA;background:#E6DAC8}.last section{min-height:0;flex:1}
+.lead{margin-top:16px;max-width:28em;text-wrap:pretty;font-size:clamp(1.0625rem,.9rem + .5vw,1.375rem);color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,56px)}
+#home{background:#E6DAC8}#tools{--p:#F6F0E5;--t:#3D2F1F;--a:#7A4A17;--hl:#EBD873;background:#E6DAC8}
+#tools .lead{max-width:none}
+.flip{border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip img+img{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);opacity:0;transition:opacity .35s}
+.flip[aria-pressed=true] img+img{opacity:1}
+.flip:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.pts{display:grid;gap:18px;max-width:32rem;margin:32px 0 0;padding:0;list-style:none;font-size:clamp(1rem,.9rem + .2vw,1.125rem);color:var(--soft)}
+.pts li{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+.pts li>.i{grid-row:1/3;width:44px;height:44px;padding:11px;border-radius:14px;background:#7b4a321a;color:var(--accent);stroke-width:1.8}
+.pts li>:is(b,span){grid-column:2}
+.at{display:none}
+.pts b{display:block;font-weight:600;color:var(--ink)}
+.pts span{display:block;text-wrap:balance}
+ol.pts{counter-reset:n}
+ol.pts li{counter-increment:n}
+ol.pts li::before{content:counter(n);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#7b4a321a;color:var(--accent);font-weight:600}
+.pic{display:flex;justify-content:center;gap:clamp(14px,2vw,28px)}
+
+.hero{position:relative;background:#EFE7DA}
+.corner{position:absolute;left:var(--gut);top:clamp(16px,3.4svh,34px);display:flex;align-items:center;min-height:44px}
+.corner img{width:clamp(138px,11vw,176px)}
+.slogan{font-size:clamp(2.5rem,1rem + 3.9vw,5.25rem);line-height:1.04;letter-spacing:-.035em;word-spacing:.05em}
+@media(min-width:901px){.hero .split{row-gap:0}.hero .split>:first-child{align-self:end}.hero .stores{grid-area:2/1;align-self:start}.hero .pic{grid-area:1/2/3/3}}
+.hero .lead{margin-top:clamp(20px,3.8svh,34px)}.hero .lead span{display:block;text-wrap:balance}
+.stores{display:flex;gap:10px;margin:clamp(28px,6svh,52px) 0 0;padding:0;list-style:none}
+.stores li>*{display:block;min-width:124px;padding:7px 16px 8px;border-radius:11px;box-shadow:inset 0 0 0 1px #1F171240;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-align:left;text-decoration:none;white-space:nowrap}
+.stores small{display:block;font-size:.75rem;font-weight:500;letter-spacing:0;opacity:.78}
+
+.row2{display:flex;justify-content:center;gap:clamp(18px,2.2vw,30px);--w:min(15.5vw,calc((var(--vh)*.83 - 2.6rem)/2.17),330px)}
+figcaption{margin-top:16px;font-weight:600;text-align:center;text-wrap:nowrap}
+figcaption span{display:block;font-weight:400}
+figure{width:var(--w)}
+.pale{background:#E6DAC8}
+#library .row2 figure:last-child .phone{background:#3A3029}
+
+.net{--u:100cqw/760;position:relative;width:100%;aspect-ratio:760/600;font-size:calc(19*var(--u));line-height:1.3;text-align:center}
+.pic:has(.net){container-type:inline-size;width:100%}
+.net>*{position:absolute}
+.net>.dots{inset:0}
+.net .dots i{position:absolute;left:0;top:0;width:calc(22*var(--u));aspect-ratio:1;margin:calc(-11*var(--u))}
+.net>svg{inset:0;width:100%;height:100%;fill:none;stroke:#A07F5E;stroke-opacity:.6;stroke-width:1.4}
+.net .ring,.net .glow{border-radius:50%;translate:-50% -50%}
+.net .ring{left:15.79%;top:50%;width:33%;aspect-ratio:1;border:1.5px solid #A9825F;opacity:0}
+.net .glow{left:84.21%;top:50%;width:42%;aspect-ratio:1;background:radial-gradient(closest-side,#F0A94Ad9,#F3BE7259 55%,#F3BE7200)}
+.net .bk{height:auto;translate:-50% -50%;border-radius:calc(3*var(--u));box-shadow:0 calc(12*var(--u)) calc(20*var(--u)) calc(-6*var(--u)) #3a251499}
+.net .nd{top:50%;width:0;font-weight:600}
+.net .nd svg,.net .nd img{display:block;width:calc(120*var(--u));height:calc(120*var(--u));margin:calc(-60*var(--u)) calc(-60*var(--u)) calc(12*var(--u));border-radius:calc(29*var(--u));box-shadow:0 calc(16*var(--u)) calc(30*var(--u)) calc(-10*var(--u)) #3a251480}
+.net .nd span{display:block;width:calc(240*var(--u));margin-left:calc(-120*var(--u))}
+.net .nd .sub{font-weight:400;font-size:.8em;color:var(--soft)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:28px;text-align:left}
+.tool p{margin-top:4px;font-size:clamp(1.0625rem,.9rem + .3vw,1.1875rem);opacity:.8;text-wrap:balance}
+.tool h3{font-size:1.25rem;margin:22px 0 0;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.tool>div{position:relative;height:clamp(270px,45svh,400px);padding:30px 78px 0 28px;overflow:hidden;border-radius:26px;background:var(--p);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 13%,transparent);transition:background-color .3s;font:clamp(17px,1.25vw,21px)/1.62 Inter,system-ui,sans-serif}
+.kit{position:absolute;right:14px;top:26px;display:grid;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--p) 93%,var(--t));box-shadow:0 4px 12px -4px #0006}
+.kit span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.kit span.on{background:color-mix(in srgb,var(--a) 24%,var(--p));box-shadow:inset 0 0 0 2px var(--a)}
+.kit svg{width:23px;height:23px}
+.kit .ink{fill:#F5EA1D}
+.hl{padding:.1em 0;border-radius:3px;background:linear-gradient(var(--hl,#CFC23A),var(--hl,#CFC23A)) 0/100% 100% no-repeat;box-decoration-break:slice}
+.un{text-decoration:underline dashed var(--a) 1.5px;text-underline-offset:5px}
+.sel{background:color-mix(in srgb,var(--a) 36%,var(--p));border-radius:3px;padding:.1em .12em;margin:0 -.12em}
+.box{position:absolute;left:14px;right:14px;bottom:14px;padding:15px 18px;border-radius:18px;background:color-mix(in srgb,var(--p) 92%,var(--t));box-shadow:0 10px 22px -8px #0008;font:500 .9375rem/1.4 Jakarta,system-ui,sans-serif}
+.box small{display:block;font-size:.8125rem;font-weight:400;opacity:.85}
+.box em{font-style:normal;color:var(--a)}
+.box .r{display:flex;justify-content:space-between;margin-top:8px}
+
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:32px clamp(40px,6vw,88px);align-items:start}
+.faq h2{padding-top:8px}
+.faq .lead{margin-top:14px}.faq .lead a{color:var(--accent);font-weight:600}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding-block:clamp(17px,2.7svh,26px);font-weight:600;font-size:clamp(1.0625rem,.9rem + .4vw,1.3125rem);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+details p{padding-bottom:18px;max-width:38em;text-wrap:pretty;color:var(--soft)}
+footer{padding:20px var(--gut) max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:.875rem;line-height:1.55;color:var(--soft)}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+footer .brand{color:var(--ink)}
+footer .links{display:flex;gap:28px;margin-left:auto;font-size:.9375rem;font-weight:500;color:var(--ink)}
+footer .links a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+footer .links a:hover{text-decoration:underline}
+@media(max-width:900px){
+  section,.last{min-height:0}
+  section{padding-block:clamp(48px,8svh,72px);--one:clamp(200px,(100svh - 96px)/2.2,min(70vw,380px));--w:var(--one)}
+  .split{display:block}.split>*+*{margin-top:30px}
+  .hero{min-height:min(100svh,1100px);padding-bottom:clamp(16px,2.6svh,26px)}
+  .hero .split{display:flex;flex-direction:column;flex:1;gap:0}.hero .split>*{width:100%}
+  .hero .split::before,.hero .split::after{content:"";flex:1 0 0}
+  .hero .pic{flex:1000 0 0;min-height:240px;max-height:calc((100vw - 2*var(--gut))*1.433);margin-top:clamp(18px,2.8svh,26px);container-type:size}
+  .hero .pic>*{--w:min(66cqw,100cqh/2.17);margin-inline:auto}
+  .row2{--w:min(40vw,(100svh - 96px)/2.2,330px)}
+  .pic:has(.net){max-width:600px;margin-inline:auto}.net{font-size:calc(29*var(--u))}
+  .corner{top:clamp(12px,2.4svh,22px)}.hero{padding-top:clamp(86px,13svh,118px)}.hero .lead{margin-top:14px}
+  .pts{gap:10px;margin-top:18px}.pts li{display:block;position:relative;padding-left:44px}.pts li>.i{position:absolute;left:0;top:3px;width:30px;height:30px;padding:7px;border-radius:10px}
+  .pts span{font-size:.9375rem;line-height:1.35}
+  ol.pts li::before{position:absolute;left:0;top:3px;width:30px;height:30px;border-radius:10px;font-size:.9375rem}
+  .hero .stores{margin:clamp(18px,2.8svh,26px) 0 0;justify-content:center}
+  .tools{display:flex;gap:16px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1)}
+  .tools::-webkit-scrollbar{display:none}
+  .tools{margin-top:24px;padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+  .tool{flex:0 0 min(84%,340px);scroll-snap-align:start}
+  .tool{display:flex;flex-direction:column}
+  .tool>div{flex:1;height:auto;min-height:300px;padding:28px 76px 24px 22px;font-size:18px}
+  .faq{grid-template-columns:minmax(0,1fr)}.faq{gap:16px}.faq h2{padding:0}
+  .faq .lead{margin-top:8px}
+}
+@media(max-height:539px){:root{--vh:760px}.hero{min-height:0}.hero .pic{min-height:420px}}
+@media(min-width:901px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y mandatory}
+  section,.last{scroll-snap-align:start;scroll-snap-stop:always}
+  .last section{scroll-snap-align:none}
+}
+@media(max-width:600px){
+  footer .links{width:100%;margin:0;gap:26px}
+  .slogan{font-size:min(3rem,11.6vw)}h2{font-size:min(2rem,7.7vw)}
+  /* One picture at a time; the next one is a swipe away. */
+  .row2,.tools{display:flex;gap:0;margin-inline:calc(var(--gut)*-1);padding:0;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .row2::-webkit-scrollbar{display:none}
+  .row2{--w:var(--one);justify-content:flex-start;align-items:flex-start;padding-bottom:26px}
+  .row2>*,.tool{flex:0 0 100%;width:auto;scroll-snap-align:center;scroll-snap-stop:always}
+  .row2 .phone{margin-inline:auto}
+  .tool{padding-inline:var(--gut)}
+  .at,.split>.at{display:flex;justify-content:center;gap:9px;margin-top:18px}.split>.at{margin-top:-4px}
+  .at i{width:8px;height:8px;border-radius:4px;background:#1F171233;transition:width .25s,background-color .25s}
+  .at .on{width:24px;background:var(--accent)}
+  .tools+.at{align-items:center;margin-top:14px}.tools+.at .back{margin-right:12px}.tools+.at .next{margin-left:12px}
+  .go{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 10px 20px -8px #3a2514b3;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .15s}
+  .go svg{width:24px;height:24px;stroke-width:2.6}.go:active{transform:scale(.92)}.go:disabled{opacity:.25;box-shadow:none}
+  /* beside the picture, halfway up */
+  .split{position:relative}
+  .split .go{--side:calc((100vw - var(--one))/4 - 23px - var(--gut));position:absolute;bottom:calc(var(--one)*1.08 + 47px)}
+  .split .back{left:var(--side)}.split .next{right:var(--side)}.split .go:disabled{opacity:0;visibility:hidden}
+}
+@media(max-width:900px) and (max-height:799px){
+  .slogan{font-size:min(2.25rem,7.6vw)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(var(--from,26px));transition:opacity .3s,transform .3s}
+  .js .in .rv{opacity:1;transform:none;transition:opacity .75s calc(var(--i)*75ms),transform 1s calc(var(--i)*75ms) cubic-bezier(.16,.84,.28,1)}
+  .js .rv:is(.phone,.net){--from:90px}
+  .in .net .bk{animation:bob 5s ease-in-out infinite alternate}
+  .in .net .bk:nth-of-type(even){animation-duration:6.4s;animation-delay:-2.5s}
+  .in .net .ring{animation:ring 3.9s ease-out infinite}
+  .in .net .ring+.ring{animation-delay:-1.3s}.in .net .ring+.ring+.ring{animation-delay:-2.6s}
+  .in .net .glow{animation:glow 1.95s ease-in-out infinite alternate}
+}
+@supports(animation-timeline:view()){@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  section:not(.hero),.row2,.tools{view-timeline:--section}
+  .js section:not(.hero) .rv{animation:arrive linear both;animation-timeline:--section;animation-range:entry 30% entry 96%}
+}}
+@supports(animation-timeline:view()){@media(max-width:900px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .js section:not(.hero) .rv{--i:0!important;animation-timeline:view();animation-range:entry 0% cover 16%}
+  .js section:not(.hero) :is(.row2,.tools) .rv{animation-timeline:--section}
+}}
+@keyframes arrive{from{opacity:0;transform:translateY(calc(18px + var(--i)*9px))}}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+@keyframes ring{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes glow{from{transform:scale(.9);opacity:.75}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+.hero .lang{position:absolute;right:var(--gut);top:clamp(16px,3.4svh,34px);z-index:5;border:0}
+.lang summary{padding:0;min-height:44px;gap:9px;font-size:.9375rem}
+.lang svg{flex:none;width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px #1F17121f}
+.lang div{position:absolute;right:0;top:50px;width:188px;padding:6px;border-radius:18px;background:#F8F2E8;box-shadow:0 18px 40px -14px #3a251480,0 0 0 1px #1F171214}
+.lang a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 13px;border-radius:12px;color:var(--ink);font-weight:500;text-decoration:none}
+.links a{white-space:nowrap}
+:lang(vi) h2{line-height:1.2}
+.lang a:hover,.lang a[aria-current]{background:#7b4a321a}.lang a[aria-current]{font-weight:600}
+@media(max-width:900px){.hero .lang{top:clamp(12px,2.4svh,22px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<main id="main">
+  <section class="hero" id="top">
+    <a class="corner" href="./"><img src="../img/logo.svg" alt="OakShelf" width="3356" height="629"></a>
+    <details class="lang" id="lang"><summary aria-label="Ngôn ngữ: Tiếng Việt"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#DA251D" d="M0 0h24v16H0z"/><path fill="#FF0" d="M12.00 3.10 13.10 6.49 16.66 6.49 13.78 8.58 14.88 11.96 12.00 9.87 9.12 11.96 10.22 8.58 7.34 6.49 10.90 6.49z"/></svg>VI</summary><div><a href="../" lang="en" hreflang="en" data-lang="en"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path stroke="#B22234" stroke-width="1.23" d="M0 .62h24M0 3.08h24M0 5.54h24M0 8h24M0 10.46h24M0 12.92h24M0 15.38h24"/><path fill="#3C3B6E" d="M0 0h10.500v8.620H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2" d="M1.250 1.500h8.500M2.250 3.300h6.500M1.250 5.100h8.500M2.250 6.900h6.500"/></svg>English</a><a href="./" lang="vi" hreflang="vi" data-lang="vi" aria-current=true><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#DA251D" d="M0 0h24v16H0z"/><path fill="#FF0" d="M12.00 3.10 13.10 6.49 16.66 6.49 13.78 8.58 14.88 11.96 12.00 9.87 9.12 11.96 10.22 8.58 7.34 6.49 10.90 6.49z"/></svg>Tiếng Việt</a></div></details>
+    <div class="wrap split">
+      <div><h1 class="slogan" lang="en">Where reading feels&nbsp;easy</h1><p class="lead"><span>App đọc truyện EPUB, TXT trên Android.</span> <span>Mở sách của&nbsp;bạn ra và đọc thôi.</span></p></div>
+      <div class="pic"><span class="phone"><img src="../img/home.webp" alt="Trang chủ OakShelf: cuốn đang đọc, sách yêu thích và sách mới thêm" width="720" height="1600" fetchpriority="high"></span></div>
+      <ul class="stores"><li><span><small>Sắp ra mắt</small>Google Play</span></li><li><span><small>Sắp ra mắt</small>App Store</span></li></ul>
+    </div>
+  </section>
+
+  <section id="home">
+    <div class="wrap split">
+      <div><h2>Mở app để đọc, không phải để&nbsp;cài&nbsp;đặt.</h2><p class="lead"><span>Nhiều app mở&nbsp;đầu bằng thư&nbsp;mục, menu, cài&nbsp;đặt.</span> <span>OakShelf mở&nbsp;đầu bằng cuốn&nbsp;sách của&nbsp;bạn.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg><b>Đọc tiếp chỉ một chạm</b><span>Mở lại đúng trang bạn đang đọc.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><b>Một nút đổi ngày và đêm</b><span>Cả app đổi màu theo.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg><b>Trực quan, dễ dùng</b><span>Không cần học cách dùng.</span></li></ul></div>
+      <div class="pic"><figure><button class="phone flip" id="flip" type="button" aria-pressed="false" aria-label="Xem trang chủ với màu ban ngày"><img src="../img/home-dark.webp" alt="Cũng trang chủ đó với màu ban đêm" width="720" height="1600" loading="lazy"><img src="../img/home.webp" alt="" width="720" height="1600" loading="lazy"></button><figcaption id="flipnote" aria-hidden="true">Chạm để sang ngày</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap split">
+    <div><h2>Cuốn đó đâu&nbsp;mất&nbsp;rồi?</h2><p class="lead"><span>File EPUB, TXT từ khắp nơi dồn thành một đống tên khó&nbsp;hiểu.</span> <span>Ở&nbsp;đây, cuốn nào cũng có kệ.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18V6.500h6l2 2.500h9V18zM12 11.500v4M10 13.500h4"/></svg><b>Thêm cả thư&nbsp;mục</b><span>App nhận ra cuốn bạn đã có.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M4 12h10"/><circle cx="17" cy="12" r="2"/><path d="M4 7h16"/></svg><b>Thấy tiến độ từng cuốn</b><span>Bìa, chương và phần trăm đã đọc.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><b>Giữ riêng vài cuốn</b><span>Kệ khóa bằng PIN hoặc vân tay.</span></li></ul></div>
+    <div class="row2">
+      <figure><span class="phone"><img src="../img/shelf.webp" alt="Bên trong một kệ: mỗi cuốn có bìa, tên, tác giả, chương đang đọc và tiến độ" width="720" height="1600" loading="lazy"></span><figcaption>Kệ sách</figcaption></figure>
+      <figure><span class="phone"><img src="../img/private.webp" alt="Kệ riêng tư, có nút khóa ở phía trên" width="720" height="1600" loading="lazy"></span><figcaption>Kệ riêng tư</figcaption></figure>
+    </div><div class="at"><button class="go back" type="button" aria-label="Ảnh trước" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Ảnh sau"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="pale" id="book">
+    <div class="wrap split">
+      <div><h2>Lạc giữa mục&nbsp;lục&nbsp;dài?</h2><p class="lead"><span>Truyện dài, kéo mãi mà vẫn phải đoán chỗ mình đang đọc.</span> <span>Ở&nbsp;đây, mục&nbsp;lục được chia thành trang.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></svg><b>Mở đúng chương đang đọc</b><span>Một chạm nhảy mười trang.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8l4.500 4.500v12.500H6zM9 12.500h6M9 16h6"/></svg><b>Thông tin rõ, bìa tùy&nbsp;chọn</b><span>Dùng ảnh của&nbsp;bạn làm bìa.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><b>Đánh dấu gom một chỗ</b><span>Tô sáng, ghi chú và dấu trang.</span></li></ul></div>
+      <div class="row2">
+        <figure><span class="phone"><img src="../img/book.webp" alt="Trang của một cuốn sách: bìa, tiến độ, nút đọc tiếp, kệ, thể loại và giới thiệu ngắn" width="720" height="1600" loading="lazy"></span><figcaption>Thông tin sách</figcaption></figure>
+        <figure><span class="phone"><img src="../img/contents.webp" alt="Mục lục dài mở ở chương đang đọc, bên dưới là thanh số trang" width="720" height="1600" loading="lazy"></span><figcaption>Mục lục</figcaption></figure>
+      </div><div class="at"><button class="go back" type="button" aria-label="Ảnh trước" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Ảnh sau"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="wrap split">
+      <div><h2>Đang hay sao phải&nbsp;dừng?</h2><p class="lead"><span>Truyện dừng đúng lúc gay&nbsp;cấn, bạn lại phải đi tìm chương&nbsp;sau.</span> <span>Ở&nbsp;đây, cứ&nbsp;thế mà đọc&nbsp;tiếp.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500V5M6 11l6-6 6 6"/></svg><b>Sang chương không ngắt quãng</b><span>Kéo lên là chương&nbsp;sau mở ra.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><b>Thích thì lật trang</b><span>Chạm mép màn hình để sang trang.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4.500h4.500M15.500 4.500H20V9M20 15v4.500h-4.500M8.500 19.500H4V15"/></svg><b>Chỉ còn lại chữ</b><span>Một chạm là ẩn cả hai thanh.</span></li></ul></div>
+      <div class="row2">
+        <figure><span class="phone"><video id="clip" src="../img/next-chapter.mp4" poster="../img/next-chapter.webp" width="432" height="960" muted loop playsinline preload="none" aria-label="Ngón tay kéo lên ở cuối chương và chương sau mở ra"></video></span><figcaption>Cuộn</figcaption></figure>
+        <figure><span class="phone"><img src="../img/pages.webp" alt="Một chương ở chế độ lật trang, hai thanh đã ẩn, cuối trang ghi số trang còn lại" width="720" height="1600" loading="lazy"></span><figcaption>Lật trang</figcaption></figure>
+      </div><div class="at"><button class="go back" type="button" aria-label="Ảnh trước" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Ảnh sau"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap"><h2>Câu bạn thích nằm ở&nbsp;đâu&nbsp;nhỉ?</h2><p class="lead"><span>Đánh dấu khi đọc, sau này tìm&nbsp;lại dễ&nbsp;dàng.</span> <span>Xuất tất&nbsp;cả ra TXT, Markdown hoặc CSV.</span></p>
+    <div class="tools">
+      <div class="tool"><div lang="en">stamping with <span class="hl">delicate forefeet, their heads thrown back and a light steam</span> rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter.<span class="kit" aria-hidden="true"><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span></div><h3>Tô sáng</h3><p>Kéo qua câu muốn giữ lại.</p></div>
+      <div class="tool"><div lang="en">They were returning across country after a <span class="un">long day’s outing</span> with Otter, hunting and exploring on the wide uplands<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box" lang="vi"><small>long day’s outing</small>Đoạn mình thích nhất. Về đến nhà rồi.</span></div><h3>Ghi chú</h3><p>Viết ngay điều bạn nghĩ.</p></div>
+      <div class="tool"><div lang="en">and the shades of the short <span class="sel">winter</span> day were closing in on them, and they had still some distance to go.<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box" lang="vi"><small>winter · <em>Danh từ</em></small>mùa đông<small class="r"><span>Anh → Việt</span><span>Wiktionary</span></small></span></div><h3>Dịch</h3><p>Chạm một từ để xem nghĩa.</p></div>
+    </div><div class="at"><button class="go back" type="button" aria-label="Ảnh trước" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><i></i><button class="go next" type="button" aria-label="Ảnh sau"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  </section>
+
+  <section id="calibre">
+    <div class="wrap split">
+    <div><h2>Vẫn chép sách bằng&nbsp;dây&nbsp;cáp?</h2><p class="lead"><span>Mở thư&nbsp;viện Calibre trên điện&nbsp;thoại qua Wi‑Fi ở&nbsp;nhà.</span> <span>Máy&nbsp;chủ OPDS nào cũng dùng được.</span></p><ol class="pts"><li><b>Bật Content server của Calibre</b><span>Có sẵn trong Calibre.</span></li><li><b>Kết nối từ OakShelf</b><span>Dùng chung Wi‑Fi ở nhà.</span></li><li><b>Chọn bao nhiêu cuốn cũng được</b><span>Cuốn đã có được đánh dấu sẵn.</span></li></ol></div>
+    <div class="pic"><div class="net" role="img" aria-label="Sách đi qua Wi-Fi từ Calibre hoặc máy chủ OPDS sang OakShelf trên điện thoại"><svg viewBox="0 0 760 600"><path d="M120 300C260 -20 500 -20 640 300"/><path d="M120 300C260 128 500 128 640 300"/><path d="M120 300C260 300 500 300 640 300"/><path d="M120 300C260 470 500 470 640 300"/><path d="M120 300C260 620 500 620 640 300"/></svg><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="glow"></i><span class="dots"></span><img class="bk" src="../img/covers/treasure.webp" alt="" width="352" height="525" loading="lazy" style="left:45.51%;top:10.58%;width:7.89%"><img class="bk" src="../img/covers/hound.webp" alt="" width="352" height="554" loading="lazy" style="left:61.89%;top:30.70%;width:9.21%"><img class="bk" src="../img/covers/pride.webp" alt="" width="352" height="547" loading="lazy" style="left:47.75%;top:50.00%;width:11.84%"><img class="bk" src="../img/covers/willows.webp" alt="" width="352" height="549" loading="lazy" style="left:63.35%;top:68.50%;width:9.21%"><img class="bk" src="../img/covers/alice.webp" alt="" width="350" height="500" loading="lazy" style="left:46.25%;top:89.60%;width:7.89%"><div class="nd" style="left:15.79%"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#fff" d="M0 0h120v120H0z"/><rect x="27" y="26" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="35.5" r="3.200" fill="#E0913A"/><path d="M60 35.5h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/><rect x="27" y="50.5" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="60.0" r="3.200" fill="#8DB35C"/><path d="M60 60.0h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/><rect x="27" y="75" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="84.5" r="3.200" fill="#D8694A"/><path d="M60 84.5h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/></svg><span>Calibre</span><span class="sub">hoặc máy&nbsp;chủ OPDS</span></div><div class="nd" style="left:84.21%"><img src="../icon.svg" alt="" width="120" height="120"><span>OakShelf</span><span class="sub">trên điện&nbsp;thoại</span></div></div></div>
+    </div>
+  </section>
+
+  <div class="last">
+  <section id="questions">
+    <div class="wrap faq">
+      <div><h2>Có thể bạn muốn biết</h2><p class="lead"><span>Còn câu hỏi khác?</span> <span><a href="mailto:oakshelf.app@gmail.com">Viết cho chúng tôi</a></span></p></div>
+      <div>
+      <details open name="faq"><summary>App mở được loại file nào?</summary><p>EPUB, TXT, PDF, MOBI, AZW3, FB2, CBZ và ZIP, miễn là không có DRM.</p></details>
+      <details name="faq"><summary>App đọc được truyện TXT dài không?</summary><p>Được. App tự tìm các chương trong file, kể cả truyện rất dài.</p></details>
+      <details name="faq"><summary>App có miễn phí không?</summary><p>Có, nhờ quảng&nbsp;cáo nằm ngoài trang đọc. Mua OakShelf Pro một lần là hết quảng&nbsp;cáo.</p></details>
+      <details name="faq"><summary>Có cần tài khoản hay mạng không?</summary><p>Đọc sách thì không. Sách&nbsp;nằm trong máy bạn. Đồng&nbsp;bộ là tùy&nbsp;chọn và dùng Google Drive của chính&nbsp;bạn.</p></details>
+      <details name="faq"><summary>Khi nào cài được?</summary><p>App sắp có trên Google Play và App Store. Liên&nbsp;kết sẽ hiện ngay trên trang&nbsp;này.</p></details>
+      </div>
+    </div>
+  </section>
+  <footer role="contentinfo">
+    <div class="wrap row"><a class="brand" href="./"><img src="../icon.svg" alt="" width="30" height="30" loading="lazy">OakShelf</a><span>© 2026</span><nav class="links" aria-label="Chân trang"><a href="../privacy.html">Quyền riêng tư</a><a href="../credits.html">Nguồn</a><a href="mailto:oakshelf.app@gmail.com">Liên hệ</a></nav></div>
+  </footer>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  const flip = $('flip');
+  flip.addEventListener('click', () => {
+    const day = flip.getAttribute('aria-pressed') !== 'true';
+    flip.setAttribute('aria-pressed', day); $('flipnote').textContent = day ? 'Chạm để sang đêm' : 'Chạm để sang ngày';
+  });
+  document.querySelectorAll('.row2,.tools').forEach(strip => {
+    const bar = strip.nextElementSibling, marks = [...bar.querySelectorAll('i')], [back, next] = bar.querySelectorAll('button');
+    strip.addEventListener('scroll', () => {
+      const at = Math.round(strip.scrollLeft / strip.clientWidth);
+      if (!marks[at] || marks[at].classList.contains('on')) return;
+      marks.forEach((x, k) => x.classList.toggle('on', k === at));
+      back.disabled = !at; next.disabled = at === marks.length - 1;
+    }, { passive: true });
+    const turn = by => strip.scrollBy({ left: by * strip.clientWidth, behavior: still ? 'instant' : 'smooth' });
+    back.addEventListener('click', () => turn(-1)); next.addEventListener('click', () => turn(1));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { strip.querySelectorAll('img').forEach(x => { x.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(strip);
+  });
+  const lang = $('lang');
+  for (const press of ['click', 'auxclick']) lang.addEventListener(press, e => { const a = e.target.closest('a'); if (a) try { localStorage.lang = a.dataset.lang; } catch {} });
+  addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.firstElementChild.focus(); } });
+  const PIECES = 'h1,h2,.lead,.stores,.pts li,.phone,.net,figcaption,.tool,details[name]';
+  const screens = [...document.querySelectorAll('section')];
+  screens.forEach(x => x.querySelectorAll(PIECES).forEach((y, i) => { y.classList.add('rv'); y.style.setProperty('--i', Math.min(i, 7)); }));
+  // On touch screens the effect follows the scroll in CSS: changing styles during a swipe makes it snap back.
+  if (matchMedia('(pointer:coarse)').matches) screens.forEach(x => x.classList.add('in'));
+  else {
+    const seen = new IntersectionObserver(all => all.forEach(({ target: x, intersectionRatio: n }) => { if (n > .24) x.classList.add('in'); else if (!n) x.classList.remove('in'); }), { threshold: [0, .25] });
+    screens.forEach(x => seen.observe(x));
+  }
+
+  // Moved by transform alone: drawing them frame by frame slowed a swipe down until it snapped back.
+  const dots = document.querySelector('.dots');
+  let runs = [], live = false;
+  const lay = () => {
+    const z = dots.clientWidth / 760;
+    dots.textContent = '';
+    runs = [-20, 128, 300, 470, 620].flatMap((y, k) => [0, 1, 2].map(m => {
+      const ink = ['#9E4B2E', '#D08A2C', '#5F7A3E'][(k + m) % 3], dot = dots.appendChild(document.createElement('i')), duration = 3600 + k % 3 * 350;
+      dot.style.background = `radial-gradient(closest-side,${ink} 38%,${ink}33 44%,${ink}33 94%,transparent)`;
+      const run = dot.animate(Array.from({ length: 25 }, (_, n) => {
+        const t = n / 24, u = 1 - t, a = u ** 3, b = 3 * u * u * t, c = 3 * u * t * t, d = t ** 3;
+        return { transform: `translate(${(a * 120 + b * 260 + c * 500 + d * 640) * z}px,${((a + d) * 300 + (b + c) * y) * z}px)` };
+      }), { duration, iterations: Infinity });
+      run.currentTime = (m / 3 + k * .13) % 1 * duration;
+      if (!live || still) run.pause();
+      return run;
+    }));
+  };
+  new ResizeObserver(lay).observe(dots);
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!still) runs.forEach(x => live ? x.play() : x.pause()); }).observe(dots);
+
+  // Chrome pulls a single mouse wheel notch back to the section it left; trackpads and touch snap by themselves.
+  const root = document.scrollingElement;
+  let moving = false;
+  const glide = (from, to) => {
+    const start = performance.now(), ease = t => t < .5 ? 8 * t ** 4 : 1 - (2 - 2 * t) ** 4 / 2;
+    moving = true; root.style.scrollSnapType = 'none';
+    const step = now => {
+      const t = Math.min(1, (now - start) / 850);
+      scrollTo({ top: from + (to - from) * ease(Math.max(0, t)), behavior: 'instant' });
+      if (t < 1) return requestAnimationFrame(step);
+      root.style.scrollSnapType = ''; setTimeout(() => { moving = false; }, 120);
+    };
+    requestAnimationFrame(step);
+  };
+  addEventListener('wheel', e => {
+    if (moving) return e.preventDefault();
+    const mouse = e.deltaMode || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);
+    if (!mouse || e.ctrlKey || e.shiftKey || getComputedStyle(root).scrollSnapType === 'none') return;
+    const stops = [...document.querySelectorAll('section,.last')].filter(x => getComputedStyle(x).scrollSnapAlign !== 'none').map(x => Math.round(x.getBoundingClientRect().top + scrollY));
+    const down = e.deltaY > 0, here = scrollY, last = root.scrollHeight - innerHeight;
+    const to = down ? stops.find(y => y > here + 2) ?? last : stops.findLast(y => y < here - 2) ?? 0;
+    if (Math.abs(to - here) > innerHeight + 2) return;
+    e.preventDefault();
+    if (Math.abs(to - here) > 2) glide(here, to);
+  }, { passive: false });
+
+  const clip = $('clip');
+  if (still) clip.controls = true;
+  new IntersectionObserver(([e]) => { if (!still) e.isIntersecting ? clip.play().catch(x => { if (x.name === 'NotAllowedError') clip.controls = true; }) : clip.pause(); }, { threshold: .35 }).observe(clip);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('seen'); o.disconnect(); } }, { threshold: .6 }).observe(document.querySelector('.tool'));
+})();
+</script>
+</body>
+</html>

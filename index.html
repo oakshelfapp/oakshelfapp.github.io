@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OakShelf: a clean, modern ebook reader for Android</title>
-<meta name="description" content="A clean, modern ebook reader for Android. No wall of settings, no messy library: add your EPUB and TXT files and the page already looks right.">
+<script>
+  // A Vietnamese browser gets the Vietnamese page, until the visitor picks a language here.
+  try { if ((localStorage.lang || navigator.language).startsWith('vi')) location.replace('vi/' + location.search + location.hash); } catch {}
+</script>
+<title>OakShelf: EPUB &amp; TXT reader for web novels on Android</title>
+<meta name="description" content="Read the EPUB and TXT files you already have. OakShelf finds the chapters in long novels, keeps your place and works offline. Coming soon to Android.">
 <link rel="canonical" href="https://oakshelfapp.github.io/">
+<link rel="alternate" hreflang="en" href="https://oakshelfapp.github.io/">
+<link rel="alternate" hreflang="vi" href="https://oakshelfapp.github.io/vi/">
+<link rel="alternate" hreflang="x-default" href="https://oakshelfapp.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F6F1EA">
+<meta name="theme-color" content="#EFE7DA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OakShelf">
-<meta property="og:title" content="OakShelf: a clean, modern ebook reader for Android">
+<meta property="og:title" content="OakShelf: EPUB &amp; TXT reader for web novels on Android">
 <meta property="og:description" content="No wall of settings. No messy library. Just your books.">
 <meta property="og:url" content="https://oakshelfapp.github.io/">
 <meta property="og:image" content="https://oakshelfapp.github.io/og.png">
@@ -50,15 +57,13 @@
 <style>
 @font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Source Serif";src:url(fonts/source-serif.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#1F1712;--soft:#6A5E55;--line:#E9E3DB;--accent:#7B4A32;--gut:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right));--pad:clamp(72px,8vw,112px)}
+:root{color-scheme:light;--ink:#1F1712;--soft:#5E5249;--line:#D9CDBC;--accent:#7B4A32;--gut:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right));--vh:100svh;--pad:clamp(28px,5.5svh,64px)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.5 Jakarta,system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#EFE7DA;color:var(--ink);font:1.0625rem/1.5 Jakarta,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{font-weight:600;text-wrap:balance}
-h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.375rem);line-height:1.1;letter-spacing:-.03em;word-spacing:.05em}
+h2{font-size:clamp(2rem,1.1rem + 2.3vw,3.5rem);line-height:1.08;letter-spacing:-.03em;word-spacing:.05em}
 h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
 a{color:inherit;text-underline-offset:4px}
 img,video{display:block;width:100%;height:auto}
@@ -68,161 +73,76 @@ button,input{font:inherit;color:inherit}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1.0625rem;letter-spacing:-.02em;text-decoration:none}
 .brand img{width:30px;flex:none}
-.wrap{max-width:1080px;margin-inline:auto}
+.wrap{width:100%;max-width:max(1240px,70vw);margin-inline:auto}
 
 .phone{display:block;position:relative;flex:none;width:var(--w);padding:calc(var(--w)*.024);border-radius:calc(var(--w)*.145);background:#17110D;box-shadow:inset 0 0 0 1px #ffffff2b,0 40px 70px -34px #3a251480}
 .phone>img,.phone>video,.phone>.page{border-radius:calc(var(--w)*.122)}
 
 /* Sections: a ground, a few words, one picture. */
-section{padding:var(--pad) var(--gut);--w:clamp(250px,25vw,318px)}
-.lead{margin-top:16px;max-width:28em;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);color:var(--soft);text-wrap:balance}
-.mid{text-align:center}.mid .lead{margin-inline:auto;max-width:36em}
-.split{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(36px,5vw,72px)}
-.split .two{--w:clamp(200px,21vw,272px)}
+section,.last{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+section{padding:var(--pad) var(--gut);overflow:clip;--w:min(19vw,calc(var(--vh)*.375),370px)}
+.last{--line:#CFC0AA;background:#E6DAC8}.last section{min-height:0;flex:1}
+.lead{margin-top:16px;max-width:28em;text-wrap:pretty;font-size:clamp(1.0625rem,.9rem + .5vw,1.375rem);color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,56px)}
+#home{background:#E6DAC8}#tools{--p:#F6F0E5;--t:#3D2F1F;--a:#7A4A17;--hl:#EBD873;background:#E6DAC8}
+#tools .lead{max-width:none}
+.flip{border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip img+img{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);opacity:0;transition:opacity .35s}
+.flip[aria-pressed=true] img+img{opacity:1}
+.flip:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.pts{display:grid;gap:18px;max-width:32rem;margin:32px 0 0;padding:0;list-style:none;font-size:clamp(1rem,.9rem + .2vw,1.125rem);color:var(--soft)}
+.pts li{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+.pts li>.i{grid-row:1/3;width:44px;height:44px;padding:11px;border-radius:14px;background:#7b4a321a;color:var(--accent);stroke-width:1.8}
+.pts li>:is(b,span){grid-column:2}
+.at{display:none}
+.pts b{display:block;font-weight:600;color:var(--ink)}
+.pts span{display:block;text-wrap:balance}
+ol.pts{counter-reset:n}
+ol.pts li{counter-increment:n}
+ol.pts li::before{content:counter(n);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#7b4a321a;color:var(--accent);font-weight:600}
 .pic{display:flex;justify-content:center;gap:clamp(14px,2vw,28px)}
 
-.hero{background:#FAF7F2;padding-block:clamp(28px,6svh,72px)}
-.first{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;column-gap:clamp(36px,5vw,72px);--w:clamp(236px,min(24vw,38svh),350px)}
-.logo img{width:min(100%,520px)}
-.slogan{margin-top:26px;font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);line-height:1.2;letter-spacing:-.02em;color:var(--soft)}
-.stores{display:flex;gap:12px;margin:40px 0 0;padding:0;list-style:none}
-.stores li>*{display:block;min-width:172px;padding:11px 22px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;text-align:left;text-decoration:none}
-.stores small{display:block;font-size:.8125rem;font-weight:500;letter-spacing:0;opacity:.78}
-.pop{position:absolute;left:50%;top:13.6%;width:138%;max-width:none;transform:translateX(-50%);border-radius:7%/12.5%!important;box-shadow:0 34px 60px -22px #3a25148c,0 4px 14px #3a251426}
-.pop{transition:opacity .3s}
-.dn{--p:#F3E3D1;background:var(--p);transition:background-color .35s,color .35s}
-.dn .lead{transition:color .35s}
-.dn .night{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);transition:opacity .3s}
-.dn .night,.dn .late{opacity:0}
-.dn:has(#night:checked){--p:#131110;color:#F3E9DD}
-.dn:has(#night:checked) .lead{color:#B9AA9B}
-.dn:has(#night:checked) :is(.night,.late){opacity:1}
-.dn:has(#night:checked) .phone{background:#3A3029}
-.dn .spot{position:absolute;left:76%;top:2.5%;width:20%;height:7%;cursor:pointer;border-radius:99px}
-.day{display:flex;align-items:center;gap:16px;margin-top:32px;font-weight:600}
-.sw{position:relative;display:inline-flex;width:112px;height:60px;flex:none;border-radius:30px;background:#E6CFBA;cursor:pointer;transition:background-color .3s}
-.sw::before{content:"";position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #3a251433;transition:transform .3s cubic-bezier(.3,1.3,.6,1),background-color .3s}
-.sw .i{position:relative;width:24px;height:24px;margin:18px;color:#7B4A32;transition:color .3s}
-.sw .i+.i{margin-left:10px;color:#9C7F69}
-.sw input{appearance:none;position:absolute;inset:0;margin:0;border-radius:30px;cursor:pointer;z-index:1}
-.sw:has(:checked){background:#2E2823}
-.sw:has(:checked)::before{transform:translateX(52px);background:#EBCB91}
-.sw:has(:checked) .i{color:#8E8076}.sw:has(:checked) .i+.i{color:#2B1D10}
+.hero{position:relative;background:#EFE7DA}
+.corner{position:absolute;left:var(--gut);top:clamp(16px,3.4svh,34px);display:flex;align-items:center;min-height:44px}
+.corner img{width:clamp(138px,11vw,176px)}
+.slogan{font-size:clamp(2.5rem,1rem + 3.9vw,5.25rem);line-height:1.04;letter-spacing:-.035em;word-spacing:.05em}
+@media(min-width:901px){.hero .split{row-gap:0}.hero .split>:first-child{align-self:end}.hero .stores{grid-area:2/1;align-self:start}.hero .pic{grid-area:1/2/3/3}}
+.hero .lead{margin-top:clamp(20px,3.8svh,34px)}.hero .lead span{display:block;text-wrap:balance}
+.stores{display:flex;gap:10px;margin:clamp(28px,6svh,52px) 0 0;padding:0;list-style:none}
+.stores li>*{display:block;min-width:124px;padding:7px 16px 8px;border-radius:11px;box-shadow:inset 0 0 0 1px #1F171240;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-align:left;text-decoration:none;white-space:nowrap}
+.stores small{display:block;font-size:.75rem;font-weight:500;letter-spacing:0;opacity:.78}
 
-.row3{display:flex;justify-content:center;gap:clamp(20px,5vw,72px);margin-top:clamp(40px,5vw,64px);--w:clamp(210px,22vw,276px)}
-figcaption{margin-top:20px;font-weight:600;text-align:center;text-wrap:balance}
+.row2{display:flex;justify-content:center;gap:clamp(18px,2.2vw,30px);--w:min(15.5vw,calc((var(--vh)*.83 - 2.6rem)/2.17),330px)}
+figcaption{margin-top:16px;font-weight:600;text-align:center;text-wrap:nowrap}
 figcaption span{display:block;font-weight:400}
 figure{width:var(--w)}
-.pale{background:#F5F0E9}
-.row3 figure:last-child .phone{background:#3A3029}
+.pale{background:#E6DAC8}
+#library .row2 figure:last-child .phone{background:#3A3029}
 
-/* The reading page, laid out in cqw from the app at 1080 px. */
-.page{--fs:18;--ff:Inter;container-type:inline-size;display:block;position:relative;aspect-ratio:1080/2400;overflow:hidden;background:var(--p);color:var(--t);font-family:Jakarta,system-ui,sans-serif;text-align:left;transition:background-color .3s,color .3s}
-.aa{--p:#CBC5B3;--t:#271D12;--a:#683A0D}
-.aa{background:color-mix(in srgb,var(--p) 88%,var(--mix,#fff));color:var(--t);transition:background-color .3s,color .3s}
-.aa .lead{color:inherit;opacity:.8}
-.aa .phone{background:color-mix(in srgb,var(--t) 18%,#17110D);user-select:none;-webkit-user-select:none}
-.body{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:33cqw 5.8cqw 24cqw;font:calc(var(--fs)*.2431cqw)/1.6 var(--ff),system-ui,sans-serif;cursor:pointer;touch-action:pan-y}
-.body::-webkit-scrollbar{display:none}
-.body b{display:block;margin-bottom:1.55em;font-size:1.75em;line-height:1.2;font-weight:700}
-.body p+p{text-indent:1em}
-.clean .body{padding-top:27cqw}
-.sheet-on .body{padding-bottom:112cqw}
-@media(pointer:coarse){.sheet-on .body{overflow:hidden}}
-.flip .body{inset:22cqw 0 24cqw;padding:0!important;overflow:hidden;touch-action:manipulation}
-.flip .cols{height:100%;margin-inline:5.8cqw;columns:88.4cqw;column-gap:11.6cqw;column-fill:auto;transform:translateX(calc(var(--at,0)*-100cqw));transition:transform .28s cubic-bezier(.3,.7,.3,1)}
-.flip .body b{padding-top:1.6em}
-.top,.foot,.name,.left,.sheet{position:absolute;left:0;right:0}
-.top{top:0;height:19.6cqw;background:color-mix(in srgb,var(--p) 95%,var(--t));border-bottom:1px solid color-mix(in srgb,var(--t) 18%,transparent);transition:transform .25s,background-color .3s}
-.top .time{position:absolute;left:7cqw;right:7cqw;top:2.4cqw;display:flex;justify-content:space-between;align-items:center;font-size:3.4cqw;font-weight:500;line-height:1}
-.top .time svg{width:9cqw;fill:currentColor}
-.top .row{position:absolute;inset:auto 4cqw 3.2cqw;display:flex;align-items:center;gap:4cqw;font-size:3.8cqw;line-height:7cqw}
-.top .row span{flex:1}
-.page .i{width:6cqw;height:6cqw;flex:none;display:block}
-.name{top:0;padding:8.6cqw 5.8cqw 2.5cqw;font-size:3.4cqw;line-height:4cqw;opacity:0;background:linear-gradient(var(--p) 85%,transparent);transition:opacity .2s;pointer-events:none}
-.name span,.left span{opacity:.78}
-.clean .name{opacity:1}
-.flip .name{margin:0 5.8cqw;padding-inline:0;top:2cqw;padding-bottom:5cqw;background:none;border-bottom:1px solid color-mix(in srgb,var(--t) 22%,transparent)}
-.left{display:none;bottom:0;height:20cqw;margin:0 5.8cqw;padding-top:5cqw;font-size:3.4cqw;border-top:1px solid color-mix(in srgb,var(--t) 22%,transparent)}
-.flip .left{display:block}
-.clean .top{transform:translateY(-101%)}
-.foot{bottom:0;height:20cqw;display:flex;justify-content:space-around;align-items:flex-start;padding:3.4cqw 2cqw 0;background:color-mix(in srgb,var(--p) 95%,var(--t));border-top:1px solid color-mix(in srgb,var(--t) 18%,transparent);transition:transform .25s,background-color .3s}
-.foot span,.foot button{display:grid;place-items:center;width:15cqw;height:9cqw}
-.foot button{border:0;padding:0;background:none;font-size:5cqw;font-weight:500;cursor:pointer;box-shadow:0 0 0 1.6px var(--a);border-radius:2.4cqw}
-.clean .foot{transform:translateY(101%)}
-.sheet{bottom:0;padding:3cqw 5.8cqw 9cqw;background:color-mix(in srgb,var(--p) 93%,var(--t));border-radius:7cqw 7cqw 0 0;font-size:3.5cqw;line-height:1.3;box-shadow:0 -6cqw 12cqw -8cqw #0004;transform:translateY(103%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,visibility 0s .3s}
-.sheet-on .sheet{transform:none;visibility:visible;transition-delay:0s}
-.sheet::before{content:"";display:block;width:8cqw;height:1.1cqw;margin:0 auto 5cqw;border-radius:1cqw;background:currentColor;opacity:.35}
-.sheet>div{padding-bottom:3.2cqw;margin-bottom:3.2cqw;border-bottom:1px solid color-mix(in srgb,var(--t) 16%,transparent)}
-.sheet>div:last-child{margin:0;padding:0;border:0}
-.line{display:flex;align-items:center;gap:4cqw}
-.line>span:first-child{flex:1}
-.line .i{width:5.4cqw;height:5.4cqw}
-.line>span:first-child:has(+.seg){flex:none;white-space:nowrap;font-size:3.35cqw}
-.sheet input[type=range]{flex:1;appearance:none;height:8cqw;margin:0;background:none;cursor:pointer}
-.sheet input[type=range]::-webkit-slider-runnable-track{height:1.1cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--a) var(--v,62%),color-mix(in srgb,var(--t) 45%,var(--p)) 0)}
-.sheet input[type=range]::-webkit-slider-thumb{appearance:none;width:4.4cqw;height:4.4cqw;margin-top:-1.65cqw;border-radius:50%;background:var(--a)}
-.sheet input[type=range]::-moz-range-track{height:1.1cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--a) var(--v,62%),color-mix(in srgb,var(--t) 45%,var(--p)) 0)}
-.sheet input[type=range]::-moz-range-thumb{width:4.4cqw;height:4.4cqw;border:0;border-radius:50%;background:var(--a)}
-.auto{height:8cqw;padding:0 3.7cqw;border:1px solid color-mix(in srgb,var(--t) 40%,transparent);border-radius:2.4cqw;background:none;font-size:3.5cqw;cursor:pointer}
-.auto[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 22%,transparent)}
-.opts{display:flex;gap:2.1cqw;margin:2.4cqw -5.8cqw 0;padding:2px 5.8cqw;overflow-x:auto;scrollbar-width:none}
-.opts::-webkit-scrollbar{display:none}
-.opts label{position:relative;flex:none;display:grid;place-items:center;height:9.6cqw;border-radius:1.9cqw;cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 38%,transparent)}
-.opts.th label{width:13.4cqw;font-size:4.1cqw;font-weight:500}
-.opts.ft label{height:8.2cqw;padding:0 4cqw;font-size:3.6cqw}
-.sheet label input{appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:pointer}
-.sheet :focus-visible{outline:2px solid var(--a);outline-offset:2px}
-.opts.th label:has(:checked){box-shadow:inset 0 0 0 2.5px var(--a)}
-.opts.ft label:has(:checked){box-shadow:inset 0 0 0 1.5px var(--a);background:color-mix(in srgb,var(--a) 22%,transparent)}
-.step{display:flex;align-items:center;font-size:3.8cqw;margin-block:-1cqw}
-.step button{display:grid;place-items:center;width:10cqw;height:10cqw;border:0;padding:0;background:none;cursor:pointer}
-.step output{width:7cqw;text-align:center;opacity:.8}
-.step button:disabled{opacity:.3;cursor:default}
-.line:has(.seg){gap:2cqw}
-.seg{display:flex;flex:1;height:9.6cqw;border-radius:5cqw;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent);overflow:hidden}
-.seg label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:2cqw;cursor:pointer}
-.seg label+label{border-left:1px solid color-mix(in srgb,var(--t) 45%,transparent)}
-.seg label:has(:checked){background:color-mix(in srgb,var(--a) 22%,transparent)}
-.seg .i{width:4.4cqw;height:4.4cqw}
-.read{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(36px,4.5vw,60px);--w:clamp(180px,20vw,244px)}
-.read .try{order:0;--w:clamp(300px,31vw,356px);width:var(--w)}.read .one{order:-1}.read .turn{order:1}
-.dim{position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
-.hint{display:flex;align-items:center;justify-content:center;gap:10px}
-.hint .i{width:22px;height:22px}
-
-.blue{background:#DCE4E9}
-.link{container-type:inline-size;margin-top:clamp(36px,5vw,64px)}
-.scene{position:relative;height:57cqw}
-.laptop{z-index:1;position:absolute;left:0;bottom:2cqw;width:63cqw}
-.screen{margin-inline:4cqw;padding:1.1cqw;border-radius:1.8cqw 1.8cqw 0 0;background:#231B16}
-.lib{border-radius:.8cqw;background:#FBF8F3;overflow:hidden}
-.lib i{display:flex;align-items:center;gap:.7cqw;height:3.4cqw;padding-inline:1.6cqw;background:#F0EAE0}
-.lib i::before{content:"";width:1cqw;height:1cqw;border-radius:50%;background:#D5C8B8;box-shadow:1.7cqw 0 #D5C8B8,3.4cqw 0 #D5C8B8}
-.lib i::after{content:"";width:16cqw;height:1.7cqw;margin-left:auto;border-radius:1cqw;background:#fff}
-.lib div{display:grid;grid-template-columns:repeat(4,1fr);gap:1.9cqw 2.4cqw;padding:2.2cqw 3.6cqw 2.4cqw}
-.lib span{position:relative}
-.lib img{aspect-ratio:2/3;object-fit:cover;border-radius:.5cqw;box-shadow:0 .6cqw 1.2cqw -.5cqw #3a2514a6}
-.lib .on::after{content:"";position:absolute;right:-.8cqw;top:-.8cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;border:.3cqw solid #FBF8F3;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/85% no-repeat}
-.base{height:2cqw;border-radius:.4cqw .4cqw 2cqw 2cqw;background:linear-gradient(#CFC6BC,#A59A8F);position:relative}
-.base::before{content:"";position:absolute;left:43%;right:43%;top:0;height:.8cqw;border-radius:0 0 .8cqw .8cqw;background:#998D81}
-.link .phone{z-index:1;--w:24cqw;position:absolute;right:2cqw;bottom:0}
-.arc{position:absolute;left:49cqw;top:0;width:38cqw;height:15cqw;overflow:visible;fill:none;stroke:#8FA4B1;stroke-width:.3;stroke-dasharray:.05 1.1;stroke-linecap:round}
-.fly{position:absolute;left:47cqw;top:11cqw;width:5.4cqw!important;border-radius:.5cqw;box-shadow:0 1cqw 2cqw -.6cqw #22333d99;animation:fly 9s linear infinite;animation-delay:var(--d)}
-@keyframes fly{0%{transform:translate(1cqw,4cqw) rotate(-8deg)}22%{transform:translate(6cqw,-6cqw) rotate(-5deg)}48%{transform:translate(16cqw,-10.5cqw)}74%{transform:translate(26cqw,-7cqw) rotate(5deg)}100%{transform:translate(35cqw,3cqw) rotate(8deg)}}
-
+.net{--u:100cqw/760;position:relative;width:100%;aspect-ratio:760/600;font-size:calc(19*var(--u));line-height:1.3;text-align:center}
+.pic:has(.net){container-type:inline-size;width:100%}
+.net>*{position:absolute}
+.net>.dots{inset:0}
+.net .dots i{position:absolute;left:0;top:0;width:calc(22*var(--u));aspect-ratio:1;margin:calc(-11*var(--u))}
+.net>svg{inset:0;width:100%;height:100%;fill:none;stroke:#A07F5E;stroke-opacity:.6;stroke-width:1.4}
+.net .ring,.net .glow{border-radius:50%;translate:-50% -50%}
+.net .ring{left:15.79%;top:50%;width:33%;aspect-ratio:1;border:1.5px solid #A9825F;opacity:0}
+.net .glow{left:84.21%;top:50%;width:42%;aspect-ratio:1;background:radial-gradient(closest-side,#F0A94Ad9,#F3BE7259 55%,#F3BE7200)}
+.net .bk{height:auto;translate:-50% -50%;border-radius:calc(3*var(--u));box-shadow:0 calc(12*var(--u)) calc(20*var(--u)) calc(-6*var(--u)) #3a251499}
+.net .nd{top:50%;width:0;font-weight:600}
+.net .nd svg,.net .nd img{display:block;width:calc(120*var(--u));height:calc(120*var(--u));margin:calc(-60*var(--u)) calc(-60*var(--u)) calc(12*var(--u));border-radius:calc(29*var(--u));box-shadow:0 calc(16*var(--u)) calc(30*var(--u)) calc(-10*var(--u)) #3a251480}
+.net .nd span{display:block;width:calc(240*var(--u));margin-left:calc(-120*var(--u))}
+.net .nd .sub{font-weight:400;font-size:.8em;color:var(--soft)}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:28px;text-align:left}
-.sub{text-wrap:balance;margin-top:clamp(56px,6.5vw,92px);font-size:clamp(1.5rem,1.2rem + 1.2vw,2.125rem);line-height:1.15;letter-spacing:-.025em}
-.tool p{margin-top:4px;opacity:.8}
-.tool h4{margin:22px 0 0;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
-.tool>div{position:relative;height:300px;padding:30px 78px 0 28px;overflow:hidden;border-radius:26px;background:var(--p);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 13%,transparent);transition:background-color .3s;font:17px/1.62 Inter,system-ui,sans-serif}
+.tool p{margin-top:4px;font-size:clamp(1.0625rem,.9rem + .3vw,1.1875rem);opacity:.8;text-wrap:balance}
+.tool h3{font-size:1.25rem;margin:22px 0 0;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.tool>div{position:relative;height:clamp(270px,45svh,400px);padding:30px 78px 0 28px;overflow:hidden;border-radius:26px;background:var(--p);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 13%,transparent);transition:background-color .3s;font:clamp(17px,1.25vw,21px)/1.62 Inter,system-ui,sans-serif}
 .kit{position:absolute;right:14px;top:26px;display:grid;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--p) 93%,var(--t));box-shadow:0 4px 12px -4px #0006}
 .kit span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .kit span.on{background:color-mix(in srgb,var(--a) 24%,var(--p));box-shadow:inset 0 0 0 2px var(--a)}
 .kit svg{width:23px;height:23px}
 .kit .ink{fill:#F5EA1D}
 .hl{padding:.1em 0;border-radius:3px;background:linear-gradient(var(--hl,#CFC23A),var(--hl,#CFC23A)) 0/100% 100% no-repeat;box-decoration-break:slice}
-.low{--hl:#6E5712}.low .kit .ink{fill:#C9B92A}
 .un{text-decoration:underline dashed var(--a) 1.5px;text-underline-offset:5px}
 .sel{background:color-mix(in srgb,var(--a) 36%,var(--p));border-radius:3px;padding:.1em .12em;margin:0 -.12em}
 .box{position:absolute;left:14px;right:14px;bottom:14px;padding:15px 18px;border-radius:18px;background:color-mix(in srgb,var(--p) 92%,var(--t));box-shadow:0 10px 22px -8px #0008;font:500 .9375rem/1.4 Jakarta,system-ui,sans-serif}
@@ -231,211 +151,276 @@ figure{width:var(--w)}
 .box .r{display:flex;justify-content:space-between;margin-top:8px}
 
 .faq{display:grid;grid-template-columns:1fr 1.7fr;gap:32px clamp(40px,6vw,88px);align-items:start}
-.faq h2{padding-top:12px;font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem)}
+.faq h2{padding-top:8px}
+.faq .lead{margin-top:14px}.faq .lead a{color:var(--accent);font-weight:600}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding-block:20px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary{cursor:pointer;padding-block:clamp(17px,2.7svh,26px);font-weight:600;font-size:clamp(1.0625rem,.9rem + .4vw,1.3125rem);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 [open]>summary::after{transform:translateY(2px) rotate(225deg)}
-details p{padding-bottom:22px;max-width:38em;color:var(--soft)}
-footer{padding:36px var(--gut) max(32px,env(safe-area-inset-bottom));background:#F5F0E9;font-size:.875rem;line-height:1.55;color:var(--soft)}
-footer .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;color:var(--ink)}
-footer .links{display:flex;gap:28px;font-size:.9375rem;font-weight:500}
+details p{padding-bottom:18px;max-width:38em;text-wrap:pretty;color:var(--soft)}
+footer{padding:20px var(--gut) max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:.875rem;line-height:1.55;color:var(--soft)}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+footer .brand{color:var(--ink)}
+footer .links{display:flex;gap:28px;margin-left:auto;font-size:.9375rem;font-weight:500;color:var(--ink)}
 footer .links a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 footer .links a:hover{text-decoration:underline}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px clamp(32px,4vw,56px);margin-top:20px;padding-top:24px;border-top:1px solid #E0D7CA}
-.notes b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
-.copy{margin-top:28px}
-
 @media(max-width:900px){
-  .split .two{--w:min(43vw,250px)}
-  section{--w:min(70vw,290px)}
-  .split{grid-template-columns:1fr;gap:44px;text-align:center;justify-items:center}
-  .split .pic{order:1;width:100%}
-  .pop{width:122%}
-  .two{--w:min(43vw,250px)}
-  .first{display:block;text-align:center;--w:min(68vw,290px)}
-  .logo img{width:min(76vw,340px);margin-inline:auto}
-  .slogan{margin-top:16px}
-  .stores{justify-content:center;margin-top:26px}
-  .first .pic{margin-top:36px}
-  .day{justify-content:center;text-align:left}
-  .row3{flex-wrap:wrap;gap:32px 14px;--w:min(43vw,250px)}
-  .row3 figure:nth-child(2){--w:min(70vw,290px);order:-1;margin-inline:15%}
-  .read{align-items:start;grid-template-columns:1fr 1fr;gap:44px 14px;--w:min(42vw,250px)}
-  .read .try{grid-column:1/-1;order:-2;--w:min(340px,88vw)}
-  .scene{height:auto;padding-bottom:0}
-  .laptop{position:relative;bottom:auto;width:100cqw}
-  .link .phone{--w:62cqw;position:relative;right:auto;margin:20cqw auto 0}
-  .arc{display:none}
-  .fly{left:45.500cqw;top:calc(100% - 62cqw*2.222 - 20cqw);width:9cqw!important;animation-name:drop}
-  .tools{display:flex;gap:14px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  section,.last{min-height:0}
+  section{padding-block:clamp(48px,8svh,72px);--one:clamp(200px,(100svh - 96px)/2.2,min(70vw,380px));--w:var(--one)}
+  .split{display:block}.split>*+*{margin-top:30px}
+  .hero{min-height:min(100svh,1100px);padding-bottom:clamp(16px,2.6svh,26px)}
+  .hero .split{display:flex;flex-direction:column;flex:1;gap:0}.hero .split>*{width:100%}
+  .hero .split::before,.hero .split::after{content:"";flex:1 0 0}
+  .hero .pic{flex:1000 0 0;min-height:240px;max-height:calc((100vw - 2*var(--gut))*1.433);margin-top:clamp(18px,2.8svh,26px);container-type:size}
+  .hero .pic>*{--w:min(66cqw,100cqh/2.17);margin-inline:auto}
+  .row2{--w:min(40vw,(100svh - 96px)/2.2,330px)}
+  .pic:has(.net){max-width:600px;margin-inline:auto}.net{font-size:calc(29*var(--u))}
+  .corner{top:clamp(12px,2.4svh,22px)}.hero{padding-top:clamp(86px,13svh,118px)}.hero .lead{margin-top:14px}
+  .pts{gap:10px;margin-top:18px}.pts li{display:block;position:relative;padding-left:44px}.pts li>.i{position:absolute;left:0;top:3px;width:30px;height:30px;padding:7px;border-radius:10px}
+  .pts span{font-size:.9375rem;line-height:1.35}
+  ol.pts li::before{position:absolute;left:0;top:3px;width:30px;height:30px;border-radius:10px;font-size:.9375rem}
+  .hero .stores{margin:clamp(18px,2.8svh,26px) 0 0;justify-content:center}
+  .tools{display:flex;gap:16px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1)}
   .tools::-webkit-scrollbar{display:none}
+  .tools{margin-top:24px;padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
   .tool{flex:0 0 min(84%,340px);scroll-snap-align:start}
-  .tool>div{height:324px;padding-left:22px}
-  .faq,.notes{grid-template-columns:1fr}.faq h2{padding:0}
+  .tool{display:flex;flex-direction:column}
+  .tool>div{flex:1;height:auto;min-height:300px;padding:28px 76px 24px 22px;font-size:18px}
+  .faq{grid-template-columns:minmax(0,1fr)}.faq{gap:16px}.faq h2{padding:0}
+  .faq .lead{margin-top:8px}
+}
+@media(max-height:539px){:root{--vh:760px}.hero{min-height:0}.hero .pic{min-height:420px}}
+@media(min-width:901px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y mandatory}
+  section,.last{scroll-snap-align:start;scroll-snap-stop:always}
+  .last section{scroll-snap-align:none}
 }
 @media(max-width:600px){
-  .stores li{flex:0 1 172px}.stores li>*{min-width:0;padding-inline:16px;font-size:1.125rem;white-space:nowrap}
-  .day{gap:14px}.day .sw{zoom:.86}
+  footer .links{width:100%;margin:0;gap:26px}
+  .slogan{font-size:min(3rem,11.6vw)}h2{font-size:min(2rem,7.7vw)}
+  /* One picture at a time; the next one is a swipe away. */
+  .row2,.tools{display:flex;gap:0;margin-inline:calc(var(--gut)*-1);padding:0;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .row2::-webkit-scrollbar{display:none}
+  .row2{--w:var(--one);justify-content:flex-start;align-items:flex-start;padding-bottom:26px}
+  .row2>*,.tool{flex:0 0 100%;width:auto;scroll-snap-align:center;scroll-snap-stop:always}
+  .row2 .phone{margin-inline:auto}
+  .tool{padding-inline:var(--gut)}
+  .at,.split>.at{display:flex;justify-content:center;gap:9px;margin-top:18px}.split>.at{margin-top:-4px}
+  .at i{width:8px;height:8px;border-radius:4px;background:#1F171233;transition:width .25s,background-color .25s}
+  .at .on{width:24px;background:var(--accent)}
+  .tools+.at{align-items:center;margin-top:14px}.tools+.at .back{margin-right:12px}.tools+.at .next{margin-left:12px}
+  .go{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 10px 20px -8px #3a2514b3;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .15s}
+  .go svg{width:24px;height:24px;stroke-width:2.6}.go:active{transform:scale(.92)}.go:disabled{opacity:.25;box-shadow:none}
+  /* beside the picture, halfway up */
+  .split{position:relative}
+  .split .go{--side:calc((100vw - var(--one))/4 - 23px - var(--gut));position:absolute;bottom:calc(var(--one)*1.08 + 47px)}
+  .split .back{left:var(--side)}.split .next{right:var(--side)}.split .go:disabled{opacity:0;visibility:hidden}
 }
-@keyframes drop{0%{transform:translate(-14cqw,-16cqw) rotate(-8deg)}35%{transform:translate(-12cqw,1cqw) rotate(-5deg)}65%{transform:translate(9cqw,6cqw) rotate(5deg)}100%{transform:translate(12cqw,24cqw) rotate(8deg)}}
+@media(max-width:900px) and (max-height:799px){
+  .slogan{font-size:min(2.25rem,7.6vw)}
+}
 @media(prefers-reduced-motion:no-preference){
-  .first .phone{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
-  .js .hl{background-size:0 100%;transition:background-size 1.1s .25s}
-  .js .seen .hl{background-size:100% 100%}
+  .js .rv{opacity:0;transform:translateY(var(--from,26px));transition:opacity .3s,transform .3s}
+  .js .in .rv{opacity:1;transform:none;transition:opacity .75s calc(var(--i)*75ms),transform 1s calc(var(--i)*75ms) cubic-bezier(.16,.84,.28,1)}
+  .js .rv:is(.phone,.net){--from:90px}
+  .in .net .bk{animation:bob 5s ease-in-out infinite alternate}
+  .in .net .bk:nth-of-type(even){animation-duration:6.4s;animation-delay:-2.5s}
+  .in .net .ring{animation:ring 3.9s ease-out infinite}
+  .in .net .ring+.ring{animation-delay:-1.3s}.in .net .ring+.ring+.ring{animation-delay:-2.6s}
+  .in .net .glow{animation:glow 1.95s ease-in-out infinite alternate}
 }
-@keyframes rise{from{transform:translateY(48px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.fly{animation-play-state:paused}}
+@supports(animation-timeline:view()){@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  section:not(.hero),.row2,.tools{view-timeline:--section}
+  .js section:not(.hero) .rv{animation:arrive linear both;animation-timeline:--section;animation-range:entry 30% entry 96%}
+}}
+@supports(animation-timeline:view()){@media(max-width:900px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .js section:not(.hero) .rv{--i:0!important;animation-timeline:view();animation-range:entry 0% cover 16%}
+  .js section:not(.hero) :is(.row2,.tools) .rv{animation-timeline:--section}
+}}
+@keyframes arrive{from{opacity:0;transform:translateY(calc(18px + var(--i)*9px))}}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+@keyframes ring{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes glow{from{transform:scale(.9);opacity:.75}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+.hero .lang{position:absolute;right:var(--gut);top:clamp(16px,3.4svh,34px);z-index:5;border:0}
+.lang summary{padding:0;min-height:44px;gap:9px;font-size:.9375rem}
+.lang svg{flex:none;width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px #1F17121f}
+.lang div{position:absolute;right:0;top:50px;width:188px;padding:6px;border-radius:18px;background:#F8F2E8;box-shadow:0 18px 40px -14px #3a251480,0 0 0 1px #1F171214}
+.lang a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 13px;border-radius:12px;color:var(--ink);font-weight:500;text-decoration:none}
+.links a{white-space:nowrap}
+:lang(vi) h2{line-height:1.2}
+.lang a:hover,.lang a[aria-current]{background:#7b4a321a}.lang a[aria-current]{font-weight:600}
+@media(max-width:900px){.hero .lang{top:clamp(12px,2.4svh,22px)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap first">
-      <div><h1 class="logo"><img src="img/logo.svg" alt="OakShelf" width="3356" height="629"></h1><p class="slogan">Where reading feels easy</p>
-        <ul class="stores"><li><span><small>Coming soon</small>Google Play</span></li><li><span><small>Coming soon</small>App Store</span></li></ul></div>
-      <div class="pic"><span class="phone"><img src="img/home.webp" alt="OakShelf home screen: the current book, favorites and recently added books" width="720" height="1600" fetchpriority="high"></span></div>
-    </div>
-  </section>
-
-  <section class="dn" id="home">
+    <a class="corner" href="./"><img src="img/logo.svg" alt="OakShelf" width="3356" height="629"></a>
+    <details class="lang" id="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path stroke="#B22234" stroke-width="1.23" d="M0 .62h24M0 3.08h24M0 5.54h24M0 8h24M0 10.46h24M0 12.92h24M0 15.38h24"/><path fill="#3C3B6E" d="M0 0h10.500v8.620H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2" d="M1.250 1.500h8.500M2.250 3.300h6.500M1.250 5.100h8.500M2.250 6.900h6.500"/></svg>EN</summary><div><a href="./" lang="en" hreflang="en" data-lang="en" aria-current=true><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path stroke="#B22234" stroke-width="1.23" d="M0 .62h24M0 3.08h24M0 5.54h24M0 8h24M0 10.46h24M0 12.92h24M0 15.38h24"/><path fill="#3C3B6E" d="M0 0h10.500v8.620H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2" d="M1.250 1.500h8.500M2.250 3.300h6.500M1.250 5.100h8.500M2.250 6.900h6.500"/></svg>English</a><a href="vi/" lang="vi" hreflang="vi" data-lang="vi"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#DA251D" d="M0 0h24v16H0z"/><path fill="#FF0" d="M12.00 3.10 13.10 6.49 16.66 6.49 13.78 8.58 14.88 11.96 12.00 9.87 9.12 11.96 10.22 8.58 7.34 6.49 10.90 6.49z"/></svg>Tiếng Việt</a></div></details>
     <div class="wrap split">
-      <div><h2>Open it. Keep&nbsp;reading.</h2><p class="lead">Too many reading apps start with folders, menus and settings. OakShelf starts with your book.</p><div class="day"><span class="sw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg><input type="checkbox" role="switch" id="night" aria-label="Dark theme"></span>Day or night, one tap. Try it.</div></div>
-      <div class="pic"><span class="phone"><img src="img/home.webp" alt="" width="720" height="1600" loading="lazy"><img class="night" src="img/home-dark.webp" alt="" width="720" height="1600" loading="lazy"><img class="pop" src="img/continue.webp" alt="The book you are reading at the top of the home screen: cover, chapter, progress and a Continue button" width="900" height="494" loading="lazy"><img class="pop late" src="img/continue-dark.webp" alt="" width="900" height="494" loading="lazy"><label class="spot" for="night" aria-hidden="true"></label></span></div>
+      <div><h1 class="slogan">Where reading feels&nbsp;easy</h1><p class="lead"><span>An EPUB and TXT reader for Android.</span> <span>Open your own books and just read.</span></p></div>
+      <div class="pic"><span class="phone"><img src="img/home.webp" alt="OakShelf home screen: the current book, favorites and recently added books" width="720" height="1600" fetchpriority="high"></span></div>
+      <ul class="stores"><li><span><small>Coming soon</small>Google Play</span></li><li><span><small>Coming soon</small>App Store</span></li></ul>
     </div>
   </section>
 
-  <section class="mid" id="library">
-    <h2>Every book on its shelf.</h2>
-    <p class="lead">A shelf for anything you like. Private shelves stay out of Home and search.</p>
-    <div class="row3">
-      <figure><span class="phone"><img src="img/library.webp" alt="Library: search, all books, and three shelves with their covers" width="720" height="1600" loading="lazy"></span><figcaption>Your shelves</figcaption></figure>
-      <figure><span class="phone"><img src="img/shelf.webp" alt="Inside a shelf: each book with its cover, title, author, current chapter and progress" width="720" height="1600" loading="lazy"></span><figcaption>Inside a shelf</figcaption></figure>
-      <figure><span class="phone"><img src="img/private.webp" alt="Private shelves, with a lock button at the top" width="720" height="1600" loading="lazy"></span><figcaption>Private, behind your PIN</figcaption></figure>
+  <section id="home">
+    <div class="wrap split">
+      <div><h2>You came to read, not to&nbsp;configure.</h2><p class="lead"><span>Too many reading apps start with folders, menus and settings.</span> <span>OakShelf starts with your book.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg><b>Back in one tap</b><span>Continue opens the page you left.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><b>One switch for day and night</b><span>It changes the whole app.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg><b>Intuitive and easy to use</b><span>Nothing to learn first.</span></li></ul></div>
+      <div class="pic"><figure><button class="phone flip" id="flip" type="button" aria-pressed="false" aria-label="Show Home in its day colors"><img src="img/home-dark.webp" alt="The same home screen in its night colors" width="720" height="1600" loading="lazy"><img src="img/home.webp" alt="" width="720" height="1600" loading="lazy"></button><figcaption id="flipnote" aria-hidden="true">Tap for day</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap split">
+    <div><h2>Where did that book&nbsp;go?</h2><p class="lead"><span>EPUB and TXT files from everywhere turn into a pile of odd names.</span> <span>Here, each one has a shelf.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18V6.500h6l2 2.500h9V18zM12 11.500v4M10 13.500h4"/></svg><b>Add a whole folder</b><span>It spots the ones you already have.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M4 12h10"/><circle cx="17" cy="12" r="2"/><path d="M4 7h16"/></svg><b>Your progress on every book</b><span>Cover, chapter and percent read.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><b>Keep some to yourself</b><span>Shelves locked by PIN or fingerprint.</span></li></ul></div>
+    <div class="row2">
+      <figure><span class="phone"><img src="img/shelf.webp" alt="Inside a shelf: each book with its cover, title, author, current chapter and progress" width="720" height="1600" loading="lazy"></span><figcaption>A shelf</figcaption></figure>
+      <figure><span class="phone"><img src="img/private.webp" alt="Private shelves, with a lock button at the top" width="720" height="1600" loading="lazy"></span><figcaption>Private shelves</figcaption></figure>
+    </div><div class="at"><button class="go back" type="button" aria-label="Previous picture" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Next picture"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
   <section class="pale" id="book">
     <div class="wrap split">
-      <div><h2>One page for each&nbsp;book.</h2><p class="lead">Your progress, its shelf, its story. Long contents come in pages, so no chapter is far away.</p></div>
-      <div class="pic two"><span class="phone"><img src="img/book.webp" alt="The page of a book: cover, progress, Continue reading, shelf, genres and a short description" width="720" height="1600" loading="lazy"></span><span class="phone"><img src="img/contents.webp" alt="The contents of a very long book, split into numbered pages, with the current chapter marked" width="720" height="1600" loading="lazy"></span></div>
+      <div><h2>Lost in a long chapter&nbsp;list?</h2><p class="lead"><span>Dragging through a long novel is no way to find your place.</span> <span>Here, the contents come in pages.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></svg><b>Opens at your chapter</b><span>Jump ten pages in one tap.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8l4.500 4.500v12.500H6zM9 12.500h6M9 16h6"/></svg><b>Clear book info, any cover</b><span>Use your own image as the cover.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><b>Your marks in one place</b><span>Highlights, notes and bookmarks.</span></li></ul></div>
+      <div class="row2">
+        <figure><span class="phone"><img src="img/book.webp" alt="The page of a book: cover, progress, Continue reading, shelf, genres and a short description" width="720" height="1600" loading="lazy"></span><figcaption>Book page</figcaption></figure>
+        <figure><span class="phone"><img src="img/contents.webp" alt="A long contents list opened at the current chapter, with a bar of page numbers below" width="720" height="1600" loading="lazy"></span><figcaption>Contents</figcaption></figure>
+      </div><div class="at"><button class="go back" type="button" aria-label="Previous picture" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Next picture"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
-  <section class="aa mid" id="reading">
-    <h2>Nothing but the words.</h2>
-    <p class="lead">Tap the page and the bars are gone. Color, size and font are yours.</p>
-    <div class="wrap read">
-      <figure class="try"><div class="phone"><div class="page sheet-on" id="page">
-        <div class="body" id="body"><div class="cols" id="cols"><b>Dulce Domum</b><p>The sheep ran huddling together against the hurdles, blowing out thin nostrils and stamping with delicate forefeet, their heads thrown back and a light steam rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter. They were returning across country after a long day’s outing with Otter, hunting and exploring on the wide uplands where certain streams tributary to their own River had their first small beginnings; and the shades of the short winter day were closing in on them, and they had still some distance to go. Plodding at random across the plough, they had heard the sheep and had made for them; and now, leading from the sheep-pen, they found a beaten track that made walking a lighter business, and responded, moreover, to that small inquiring something which all animals carry inside them, saying unmistakably, “Yes, quite right; <i>this</i> leads home!”</p><p>“It looks as if we were coming to a village,” said the Mole somewhat dubiously, slackening his pace, as the track, that had in time become a path and then had developed into a lane, now handed them over to the charge of a well-metalled road. The animals did not hold with villages, and their own highways, thickly frequented as they were, took an independent course, regardless of church, post-office, or public-house.</p><p>“Oh, never mind!” said the Rat. “At this season of the year they’re all safe indoors by this time, sitting round the fire; men, women, and children, dogs and cats and all. We shall slip through all right, without any bother or unpleasantness, and we can have a look at them through their windows if you like, and see what they’re doing.”</p><p>The rapid nightfall of mid-December had quite beset the little village as they approached it on soft feet over a first thin fall of powdery snow. Little was visible but squares of a dusky orange-red on either side of the street, where the firelight or lamplight of each cottage overflowed through the casements into the dark world without. Most of the low latticed windows were innocent of blinds, and to the lookers-in from outside, the inmates, gathered round the tea-table, absorbed in handiwork, or talking with laughter and gesture, had each that happy grace which is the last thing the skilled actor shall capture—the natural grace which goes with perfect unconsciousness of observation.</p><p>Moving at will from one theatre to another, the two spectators, so far from home themselves, had something of wistfulness in their eyes as they watched a cat being stroked, a sleepy child picked up and huddled off to bed, or a tired man stretch and knock out his pipe on the end of a smouldering log.</p></div></div>
-        <div class="name" aria-hidden="true"><span>Dulce Domum</span></div>
-        <div class="left" aria-hidden="true"><span id="left"></span></div>
-        <div class="top" aria-hidden="true"><div class="time">9:30<svg viewBox="0 0 44 16"><path d="M8 13.500 1.200 5.200a10 10 0 0 1 13.600 0z"/><rect x="22" y="3" width="20" height="10.500" rx="3.400"/></svg></div><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500m6-6.500L4 12l6.500 6.500"/></svg><span>Dulce Domum</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.500V12a8 8 0 0 1 16 0v2.500"/><rect x="3.500" y="14" width="4.500" height="6" rx="1.500"/><rect x="16" y="14" width="4.500" height="6" rx="1.500"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.600" stroke-width="4.400"/><path stroke-width="3.600" stroke-linecap="butt" d="M12 2.200v3M12 18.800v3M2.200 12h3M18.800 12h3M5.070 5.070l2.100 2.100M16.830 16.830l2.100 2.100M5.070 18.930l2.100-2.100M16.830 7.170l2.100-2.100"/></svg></div></div>
-        <div class="foot"><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></span><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></span><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4.500 7h.01M4.500 12h.01M4.500 17h.01"/></svg></span><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500h10v15l-5-4-5 4z"/></svg></span><button type="button" id="aa" aria-label="Aa, page look">Aa</button></div>
-        <div class="sheet" id="sheet" role="group" aria-label="Page look">
-          <div class="line"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><input type="range" id="light" min="0" max="100" value="62" aria-label="Brightness"><button type="button" class="auto" id="auto" aria-pressed="true">Auto</button></div>
-          <div>Theme<div class="opts th" role="radiogroup" aria-label="Theme"><label style="background:#FAF9F6;color:#333333"><input type="radio" name="theme" value="FAF9F6,333333,3D6894" aria-label="White"><span aria-hidden="true">Aa</span></label><label style="background:#EBDDBB;color:#3D2F1F"><input type="radio" name="theme" value="EBDDBB,3D2F1F,7A4A17" aria-label="Cream"><span aria-hidden="true">Aa</span></label><label style="background:#CBC5B3;color:#271D12"><input type="radio" name="theme" value="CBC5B3,271D12,683A0D" aria-label="Sepia" checked><span aria-hidden="true">Aa</span></label><label style="background:#C1C7BD;color:#182216"><input type="radio" name="theme" value="C1C7BD,182216,2B4E1F" aria-label="Green"><span aria-hidden="true">Aa</span></label><label style="background:#C6C6C6;color:#202020"><input type="radio" name="theme" value="C6C6C6,202020,454545" aria-label="Gray"><span aria-hidden="true">Aa</span></label><label style="background:#BCC7D1;color:#17212B"><input type="radio" name="theme" value="BCC7D1,17212B,28506F" aria-label="Blue gray"><span aria-hidden="true">Aa</span></label><label style="background:#C4B08F;color:#271D12"><input type="radio" name="theme" value="C4B08F,271D12,683A0D" aria-label="Tan"><span aria-hidden="true">Aa</span></label><label style="background:#262626;color:#BDBDBD"><input type="radio" name="theme" value="262626,BDBDBD,A6A6A6" aria-label="Dark gray"><span aria-hidden="true">Aa</span></label><label style="background:#2B2119;color:#CDB79C"><input type="radio" name="theme" value="2B2119,CDB79C,C99E70" aria-label="Dark brown"><span aria-hidden="true">Aa</span></label><label style="background:#0D0B09;color:#B59A80"><input type="radio" name="theme" value="0D0B09,B59A80,AD7E57" aria-label="Black"><span aria-hidden="true">Aa</span></label></div></div>
-          <div class="line"><span>Text size</span><span class="step"><button type="button" id="less" aria-label="Smaller text"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output id="size">18</output><button type="button" id="more" aria-label="Larger text"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
-          <div>Font<div class="opts ft" role="radiogroup" aria-label="Font"><label style="font-family:'Inter'"><input type="radio" name="font" value="Inter" checked>Inter</label><label style="font-family:Roboto,system-ui"><input type="radio" name="font" value="Roboto,system-ui">System sans</label><label style="font-family:'Literata'"><input type="radio" name="font" value="Literata">Literata</label><label style="font-family:'Source Serif'"><input type="radio" name="font" value="Source Serif">Source Serif</label></div></div>
-          <div class="line"><span>Reading style</span><span class="seg" role="radiogroup" aria-label="Reading style"><label><input type="radio" name="style" value="scroll" checked><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.500 8.500 8 5l3.500 3.500M16 5v14m-3.500-3.500L16 19l3.500-3.500"/></svg>Scroll</label><label><input type="radio" name="style" value="pages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Pages</label></span></div>
-        </div>
-        <div class="dim"></div>
-      </div></div><figcaption class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.500V5.300a1.800 1.800 0 0 1 3.600 0v5l4.700 1c1.200.300 2 1.300 1.800 2.500l-.600 4a3.500 3.500 0 0 1-3.500 3h-2.700a3.500 3.500 0 0 1-2.800-1.400L5.800 15.300a1.600 1.600 0 0 1 2.400-2.100L9 14z"/></svg>Press anything on this phone</figcaption></figure>
-      <figure class="one"><span class="phone"><video id="clip" src="img/next-chapter.mp4" poster="img/next-chapter.webp" width="432" height="960" muted loop playsinline preload="none" aria-label="A thumb pulls up at the end of a chapter and the next chapter opens"></video></span><figcaption>Scroll <span>Pull up for the next chapter.</span></figcaption></figure>
-      <figure class="turn"><span class="phone"><img src="img/pages.webp" alt="A chapter in Pages with both bars hidden and the pages left at the bottom" width="720" height="1600" loading="lazy"></span><figcaption>Pages <span>Turn them like a book.</span></figcaption></figure>
-    </div>
-    <h3 class="sub">Three tools at the edge of the page.</h3>
-    <div class="wrap tools">
-      <div class="tool"><div>stamping with <span class="hl">delicate forefeet, their heads thrown back and a light steam</span> rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter.<span class="kit" aria-hidden="true"><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span></div><h4>Highlight</h4><p>Draw across the words.</p></div>
-      <div class="tool"><div>They were returning across country after a <span class="un">long day’s outing</span> with Otter, hunting and exploring on the wide uplands where certain streams tributary to their own River had their first small beginnings<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>long day’s outing</small>My favorite bit. Home at last.</span></div><h4>Note</h4><p>Leave a thought right there.</p></div>
-      <div class="tool"><div>and the shades of the short <span class="sel">winter</span> day were closing in on them, and they had still some distance to go. Plodding at random across the plough, they had heard the sheep<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>winter · <em>Noun</em></small>invierno<small class="r"><span>English → Spanish</span><span>Wiktionary</span></small></span></div><h4>Translate</h4><p>Tap a word, see its meaning.</p></div>
+  <section id="words">
+    <div class="wrap split">
+      <div><h2>Why stop at the best&nbsp;part?</h2><p class="lead"><span>Your novel stops on a cliffhanger, and you hunt for the next chapter.</span> <span>Here, you just keep going.</span></p><ul class="pts"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500V5M6 11l6-6 6 6"/></svg><b>No stop between chapters</b><span>Pull up and the next one opens.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><b>Turn pages if you prefer</b><span>Tap the edges, like a book.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4.500h4.500M15.500 4.500H20V9M20 15v4.500h-4.500M8.500 19.500H4V15"/></svg><b>Nothing but the words</b><span>One tap hides both bars.</span></li></ul></div>
+      <div class="row2">
+        <figure><span class="phone"><video id="clip" src="img/next-chapter.mp4" poster="img/next-chapter.webp" width="432" height="960" muted loop playsinline preload="none" aria-label="A thumb pulls up at the end of a chapter and the next chapter opens"></video></span><figcaption>Scroll</figcaption></figure>
+        <figure><span class="phone"><img src="img/pages.webp" alt="A chapter in Pages with both bars hidden and the pages left at the bottom" width="720" height="1600" loading="lazy"></span><figcaption>Pages</figcaption></figure>
+      </div><div class="at"><button class="go back" type="button" aria-label="Previous picture" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><button class="go next" type="button" aria-label="Next picture"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
-  <section class="blue mid" id="calibre">
-    <h2>Your Calibre library, on&nbsp;your phone.</h2>
-    <p class="lead">Pick books from your computer over home Wi-Fi. No cable.</p>
-    <div class="wrap link"><div class="scene">
-      <div class="laptop" role="img" aria-label="A computer showing a library of book covers, three of them picked"><div class="screen"><div class="lib"><i></i><div><span class=on><img src="img/covers/hound.webp" alt="" width="352" height="554" loading="lazy"></span><span><img src="img/covers/alice.webp" alt="" width="350" height="500" loading="lazy"></span><span class=on><img src="img/covers/pride.webp" alt="" width="352" height="547" loading="lazy"></span><span class=on><img src="img/covers/willows.webp" alt="" width="352" height="549" loading="lazy"></span><span><img src="img/covers/treasure.webp" alt="" width="352" height="525" loading="lazy"></span><span><img src="img/covers/nights.webp" alt="" width="352" height="620" loading="lazy"></span><span><img src="img/covers/musketeers.webp" alt="" width="352" height="506" loading="lazy"></span><span><img src="img/covers/garden.webp" alt="" width="257" height="383" loading="lazy"></span></div></div></div><div class="base"></div></div>
-      <svg class="arc" viewBox="0 0 38 15" aria-hidden="true"><path d="M1 13C7 1 27-3 36 9"/></svg>
-      <img src="img/covers/willows.webp" alt="" width="352" height="549" loading="lazy" class="fly" style="--d:-1.5s"><img src="img/covers/pride.webp" alt="" width="352" height="547" loading="lazy" class="fly" style="--d:-4.5s"><img src="img/covers/hound.webp" alt="" width="352" height="554" loading="lazy" class="fly" style="--d:-7.5s">
-      <span class="phone"><img src="img/calibre.webp" alt="The same library open in OakShelf, with three books chosen and an Add button" width="720" height="1600" loading="lazy"></span>
-    </div></div>
+  <section id="tools">
+    <div class="wrap"><h2>Where was that line you&nbsp;loved?</h2><p class="lead"><span>Mark it while you read, and find it again later.</span> <span>Export it all to TXT, Markdown or CSV.</span></p>
+    <div class="tools">
+      <div class="tool"><div>stamping with <span class="hl">delicate forefeet, their heads thrown back and a light steam</span> rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter.<span class="kit" aria-hidden="true"><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span></div><h3>Highlight</h3><p>Draw across a line to keep it.</p></div>
+      <div class="tool"><div>They were returning across country after a <span class="un">long day’s outing</span> with Otter, hunting and exploring on the wide uplands<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>long day’s outing</small>My favorite bit. Home at last.</span></div><h3>Note</h3><p>Leave a thought on the spot.</p></div>
+      <div class="tool"><div>and the shades of the short <span class="sel">winter</span> day were closing in on them, and they had still some distance to go.<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>winter · <em>Noun</em></small>invierno<small class="r"><span>English → Spanish</span><span>Wiktionary</span></small></span></div><h3>Translate</h3><p>Tap a word to see its meaning.</p></div>
+    </div><div class="at"><button class="go back" type="button" aria-label="Previous picture" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="on"></i><i></i><i></i><button class="go next" type="button" aria-label="Next picture"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   </section>
 
+  <section id="calibre">
+    <div class="wrap split">
+    <div><h2>Still copying books by&nbsp;cable?</h2><p class="lead"><span>Open your Calibre library on your phone, over home&nbsp;Wi‑Fi.</span> <span>Any OPDS server works too.</span></p><ol class="pts"><li><b>Turn on Calibre’s Content server</b><span>It is already part of Calibre.</span></li><li><b>Connect from OakShelf</b><span>On the same home Wi‑Fi.</span></li><li><b>Pick as many as you like</b><span>Books you already have are marked.</span></li></ol></div>
+    <div class="pic"><div class="net" role="img" aria-label="Books travel over Wi-Fi from Calibre or an OPDS server to OakShelf on a phone"><svg viewBox="0 0 760 600"><path d="M120 300C260 -20 500 -20 640 300"/><path d="M120 300C260 128 500 128 640 300"/><path d="M120 300C260 300 500 300 640 300"/><path d="M120 300C260 470 500 470 640 300"/><path d="M120 300C260 620 500 620 640 300"/></svg><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="glow"></i><span class="dots"></span><img class="bk" src="img/covers/treasure.webp" alt="" width="352" height="525" loading="lazy" style="left:45.51%;top:10.58%;width:7.89%"><img class="bk" src="img/covers/hound.webp" alt="" width="352" height="554" loading="lazy" style="left:61.89%;top:30.70%;width:9.21%"><img class="bk" src="img/covers/pride.webp" alt="" width="352" height="547" loading="lazy" style="left:47.75%;top:50.00%;width:11.84%"><img class="bk" src="img/covers/willows.webp" alt="" width="352" height="549" loading="lazy" style="left:63.35%;top:68.50%;width:9.21%"><img class="bk" src="img/covers/alice.webp" alt="" width="350" height="500" loading="lazy" style="left:46.25%;top:89.60%;width:7.89%"><div class="nd" style="left:15.79%"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#fff" d="M0 0h120v120H0z"/><rect x="27" y="26" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="35.5" r="3.200" fill="#E0913A"/><path d="M60 35.5h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/><rect x="27" y="50.5" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="60.0" r="3.200" fill="#8DB35C"/><path d="M60 60.0h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/><rect x="27" y="75" width="66" height="19" rx="5.500" fill="#33261C"/><circle cx="38" cy="84.5" r="3.200" fill="#D8694A"/><path d="M60 84.5h22" stroke="#C9B9A4" stroke-width="3" stroke-linecap="round"/></svg><span>Calibre</span><span class="sub">or an OPDS server</span></div><div class="nd" style="left:84.21%"><img src="icon.svg" alt="" width="120" height="120"><span>OakShelf</span><span class="sub">on your phone</span></div></div></div>
+    </div>
+  </section>
+
+  <div class="last">
   <section id="questions">
     <div class="wrap faq">
-      <h2>Good to know</h2>
+      <div><h2>Good to know</h2><p class="lead"><span>Something else?</span> <span><a href="mailto:oakshelf.app@gmail.com">Write to us</a></span></p></div>
       <div>
-      <details><summary>Which files does it open?</summary><p>EPUB, TXT, PDF, MOBI, AZW3, FB2, CBZ and ZIP, as long as they have no DRM.</p></details>
-      <details><summary>Is it free?</summary><p>Yes, supported by ads outside the reading page. OakShelf Pro is a one-time purchase that removes them.</p></details>
-      <details><summary>Do I need an account or a connection?</summary><p>Not for reading. Books stay on your device. Sync is optional and uses your own Google Drive.</p></details>
-      <details><summary>When can I install it?</summary><p>It is coming to Google Play and the App Store. The links will appear on this page.</p></details>
+      <details open name="faq"><summary>Which files does it open?</summary><p>EPUB, TXT, PDF, MOBI, AZW3, FB2, CBZ and ZIP, as long as they have no DRM.</p></details>
+      <details name="faq"><summary>Can it open long TXT novels?</summary><p>Yes. It finds the chapters in the file by itself, even in very long novels, and reads older text encodings such as GBK and Big5.</p></details>
+      <details name="faq"><summary>Is it free?</summary><p>Yes, supported by ads outside the reading page. OakShelf Pro is a one-time purchase that removes them.</p></details>
+      <details name="faq"><summary>Do I need an account or a connection?</summary><p>Not for reading. Books stay on your device. Sync is optional and uses your own Google Drive.</p></details>
+      <details name="faq"><summary>When can I install it?</summary><p>It is coming to Google Play and the App Store. The links will appear on this page.</p></details>
       </div>
     </div>
   </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="row"><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30" loading="lazy">OakShelf</a><div class="links"><a href="privacy.html">Privacy Policy</a><a href="mailto:oakshelf.app@gmail.com">Contact</a></div></div>
-    <div class="notes">
-      <p><b>Books on this page</b>A sample library in the public domain. OakShelf does not sell or supply books.</p>
-      <p><b>Translations</b>Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0).</p>
-      <p><b>Trademarks</b>Google Play, Google Drive and Android are trademarks of Google LLC. App Store is a trademark of Apple Inc. OakShelf is not affiliated with calibre.</p>
-    </div>
-    <p class="copy">© 2026 OakShelf</p>
+  <footer role="contentinfo">
+    <div class="wrap row"><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30" loading="lazy">OakShelf</a><span>© 2026</span><nav class="links" aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="credits.html">Credits</a><a href="mailto:oakshelf.app@gmail.com">Contact</a></nav></div>
+  </footer>
   </div>
-</footer>
+</main>
 <script>
 (() => {
   const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.documentElement.classList.add('js');
 
-  const look = $('reading'), page = $('page'), text = $('body'), light = $('light'), auto = $('auto');
-  const flip = () => page.classList.contains('flip');
-  let at = 0;
-  const turn = to => {
-    const all = Math.max(1, Math.round($('cols').scrollWidth / text.clientWidth + .12));
-    at = flip() ? Math.min(all - 1, Math.max(0, to)) : 0; page.style.setProperty('--at', at);
-    const n = all - 1 - at;
-    $('left').textContent = n > 1 ? n + ' pages left in this chapter' : n ? '1 page left in this chapter' : 'Last page of this chapter';
-  };
-  let size = 18;
-  const setSize = n => {
-    size = Math.min(30, Math.max(12, n)); page.style.setProperty('--fs', size); $('size').textContent = size;
-    $('less').disabled = size === 12; $('more').disabled = size === 30; turn(at);
-  };
-  $('less').onclick = () => setSize(size - 1);
-  $('more').onclick = () => setSize(size + 1);
-  const shine = () => { light.style.setProperty('--v', light.value + '%'); page.style.setProperty('--dim', auto.ariaPressed === 'true' ? 0 : ((100 - light.value) * .0062).toFixed(3)); };
-  light.oninput = () => { auto.ariaPressed = 'false'; shine(); };
-  auto.onclick = () => { auto.ariaPressed = String(auto.ariaPressed !== 'true'); shine(); };
-  look.addEventListener('change', e => {
-    const { name, value } = e.target;
-    if (name === 'theme') {
-      const [p, t, a] = value.split(',');
-      look.classList.toggle('low', parseInt(p, 16) < 0x808080);
-      look.style.cssText = `--p:#${p};--t:#${t};--a:#${a};--mix:${parseInt(p, 16) < 0x808080 ? '#000' : '#fff'}`;
-    }
-    if (name === 'font') { page.style.setProperty('--ff', value.includes(',') ? value : `"${value}"`); document.fonts.ready.then(() => turn(at)); }
-    if (name === 'style') { page.classList.toggle('flip', value === 'pages'); text.scrollTop = 0; turn(0); }
-    if (name === 'theme' || name === 'font') {
-      const o = e.target.parentNode, r = o.parentNode;
-      r.scrollTo({ left: o.offsetLeft - (r.clientWidth - o.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
-    }
+  const flip = $('flip');
+  flip.addEventListener('click', () => {
+    const day = flip.getAttribute('aria-pressed') !== 'true';
+    flip.setAttribute('aria-pressed', day); $('flipnote').textContent = day ? 'Tap for night' : 'Tap for day';
   });
-  text.onclick = e => {
-    if (page.classList.contains('sheet-on')) return page.classList.remove('sheet-on');
-    const x = (e.clientX - text.getBoundingClientRect().left) / text.clientWidth;
-    if (flip() && (x < .3 || x > .7)) return turn(at + (x > .7 ? 1 : -1));
-    page.classList.toggle('clean');
+  document.querySelectorAll('.row2,.tools').forEach(strip => {
+    const bar = strip.nextElementSibling, marks = [...bar.querySelectorAll('i')], [back, next] = bar.querySelectorAll('button');
+    strip.addEventListener('scroll', () => {
+      const at = Math.round(strip.scrollLeft / strip.clientWidth);
+      if (!marks[at] || marks[at].classList.contains('on')) return;
+      marks.forEach((x, k) => x.classList.toggle('on', k === at));
+      back.disabled = !at; next.disabled = at === marks.length - 1;
+    }, { passive: true });
+    const turn = by => strip.scrollBy({ left: by * strip.clientWidth, behavior: still ? 'instant' : 'smooth' });
+    back.addEventListener('click', () => turn(-1)); next.addEventListener('click', () => turn(1));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { strip.querySelectorAll('img').forEach(x => { x.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(strip);
+  });
+  const lang = $('lang');
+  for (const press of ['click', 'auxclick']) lang.addEventListener(press, e => { const a = e.target.closest('a'); if (a) try { localStorage.lang = a.dataset.lang; } catch {} });
+  addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.firstElementChild.focus(); } });
+  const PIECES = 'h1,h2,.lead,.stores,.pts li,.phone,.net,figcaption,.tool,details[name]';
+  const screens = [...document.querySelectorAll('section')];
+  screens.forEach(x => x.querySelectorAll(PIECES).forEach((y, i) => { y.classList.add('rv'); y.style.setProperty('--i', Math.min(i, 7)); }));
+  // On touch screens the effect follows the scroll in CSS: changing styles during a swipe makes it snap back.
+  if (matchMedia('(pointer:coarse)').matches) screens.forEach(x => x.classList.add('in'));
+  else {
+    const seen = new IntersectionObserver(all => all.forEach(({ target: x, intersectionRatio: n }) => { if (n > .24) x.classList.add('in'); else if (!n) x.classList.remove('in'); }), { threshold: [0, .25] });
+    screens.forEach(x => seen.observe(x));
+  }
+
+  // Moved by transform alone: drawing them frame by frame slowed a swipe down until it snapped back.
+  const dots = document.querySelector('.dots');
+  let runs = [], live = false;
+  const lay = () => {
+    const z = dots.clientWidth / 760;
+    dots.textContent = '';
+    runs = [-20, 128, 300, 470, 620].flatMap((y, k) => [0, 1, 2].map(m => {
+      const ink = ['#9E4B2E', '#D08A2C', '#5F7A3E'][(k + m) % 3], dot = dots.appendChild(document.createElement('i')), duration = 3600 + k % 3 * 350;
+      dot.style.background = `radial-gradient(closest-side,${ink} 38%,${ink}33 44%,${ink}33 94%,transparent)`;
+      const run = dot.animate(Array.from({ length: 25 }, (_, n) => {
+        const t = n / 24, u = 1 - t, a = u ** 3, b = 3 * u * u * t, c = 3 * u * t * t, d = t ** 3;
+        return { transform: `translate(${(a * 120 + b * 260 + c * 500 + d * 640) * z}px,${((a + d) * 300 + (b + c) * y) * z}px)` };
+      }), { duration, iterations: Infinity });
+      run.currentTime = (m / 3 + k * .13) % 1 * duration;
+      if (!live || still) run.pause();
+      return run;
+    }));
   };
-  $('aa').onclick = () => { page.classList.remove('clean'); page.classList.add('sheet-on'); };
-  addEventListener('resize', () => turn(at));
+  new ResizeObserver(lay).observe(dots);
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!still) runs.forEach(x => live ? x.play() : x.pause()); }).observe(dots);
+
+  // Chrome pulls a single mouse wheel notch back to the section it left; trackpads and touch snap by themselves.
+  const root = document.scrollingElement;
+  let moving = false;
+  const glide = (from, to) => {
+    const start = performance.now(), ease = t => t < .5 ? 8 * t ** 4 : 1 - (2 - 2 * t) ** 4 / 2;
+    moving = true; root.style.scrollSnapType = 'none';
+    const step = now => {
+      const t = Math.min(1, (now - start) / 850);
+      scrollTo({ top: from + (to - from) * ease(Math.max(0, t)), behavior: 'instant' });
+      if (t < 1) return requestAnimationFrame(step);
+      root.style.scrollSnapType = ''; setTimeout(() => { moving = false; }, 120);
+    };
+    requestAnimationFrame(step);
+  };
+  addEventListener('wheel', e => {
+    if (moving) return e.preventDefault();
+    const mouse = e.deltaMode || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);
+    if (!mouse || e.ctrlKey || e.shiftKey || getComputedStyle(root).scrollSnapType === 'none') return;
+    const stops = [...document.querySelectorAll('section,.last')].filter(x => getComputedStyle(x).scrollSnapAlign !== 'none').map(x => Math.round(x.getBoundingClientRect().top + scrollY));
+    const down = e.deltaY > 0, here = scrollY, last = root.scrollHeight - innerHeight;
+    const to = down ? stops.find(y => y > here + 2) ?? last : stops.findLast(y => y < here - 2) ?? 0;
+    if (Math.abs(to - here) > innerHeight + 2) return;
+    e.preventDefault();
+    if (Math.abs(to - here) > 2) glide(here, to);
+  }, { passive: false });
 
   const clip = $('clip');
   if (still) clip.controls = true;
