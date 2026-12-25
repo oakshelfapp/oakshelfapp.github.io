@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://oakshelfapp.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Where reading feels easy beside a phone showing the OakShelf home screen">
+<meta property="og:image:alt" content="The OakShelf logo and the words Where reading feels easy beside a phone showing the home screen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -81,22 +81,21 @@ section{padding:var(--pad) var(--gut);--w:clamp(250px,25vw,318px)}
 .split .two{--w:clamp(200px,21vw,272px)}
 .pic{display:flex;justify-content:center;gap:clamp(14px,2vw,28px)}
 
-.hero{padding-top:0}
-.hero header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;font-size:.9375rem;color:var(--soft);transition:color .35s}
-.hero .brand{color:var(--ink);transition:color .35s}
-.first{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr auto auto 1fr;grid-template-areas:". pic" "say pic" "day pic" ". pic";column-gap:clamp(36px,5vw,72px);padding-top:clamp(12px,2.6svh,36px);--w:clamp(236px,min(23vw,38svh),330px)}
-.say{grid-area:say}.first .day{grid-area:day}.first .pic{grid-area:pic;justify-content:flex-end;padding-right:calc(var(--w)*.19)}
-h1{font-size:clamp(2.75rem,1.5rem + 3.7vw,4.75rem);line-height:1.04;letter-spacing:-.032em;word-spacing:.05em}
-.first .lead{margin-top:20px}
+.hero{background:#FAF7F2;padding-block:clamp(28px,6svh,72px)}
+.first{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;column-gap:clamp(36px,5vw,72px);--w:clamp(236px,min(24vw,38svh),350px)}
+.logo img{width:min(100%,520px)}
+.slogan{margin-top:26px;font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);line-height:1.2;letter-spacing:-.02em;color:var(--soft)}
+.stores{display:flex;gap:12px;margin:40px 0 0;padding:0;list-style:none}
+.stores li>*{display:block;min-width:172px;padding:11px 22px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;text-align:left;text-decoration:none}
+.stores small{display:block;font-size:.8125rem;font-weight:500;letter-spacing:0;opacity:.78}
 .pop{position:absolute;left:50%;top:13.6%;width:138%;max-width:none;transform:translateX(-50%);border-radius:7%/12.5%!important;box-shadow:0 34px 60px -22px #3a25148c,0 4px 14px #3a251426}
 .pop{transition:opacity .3s}
-.dn{--p:#F7EEE2;background:var(--p);transition:background-color .35s,color .35s}
+.dn{--p:#F3E3D1;background:var(--p);transition:background-color .35s,color .35s}
 .dn .lead{transition:color .35s}
 .dn .night{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);transition:opacity .3s}
 .dn .night,.dn .late{opacity:0}
 .dn:has(#night:checked){--p:#131110;color:#F3E9DD}
-.dn:has(#night:checked) :is(.lead,header){color:#B9AA9B}
-.dn:has(#night:checked) .brand{color:inherit}
+.dn:has(#night:checked) .lead{color:#B9AA9B}
 .dn:has(#night:checked) :is(.night,.late){opacity:1}
 .dn:has(#night:checked) .phone{background:#3A3029}
 .dn .spot{position:absolute;left:76%;top:2.5%;width:20%;height:7%;cursor:pointer;border-radius:99px}
@@ -256,10 +255,12 @@ footer .links a:hover{text-decoration:underline}
   .split .pic{order:1;width:100%}
   .pop{width:122%}
   .two{--w:min(43vw,250px)}
-  .first{display:block;text-align:center;padding-top:20px;--w:min(68vw,290px)}
-  .first .lead{margin-inline:auto}
-  .first .pic{justify-content:center;padding:0;margin-top:36px}
-  .day{justify-content:center;text-align:left;margin-top:36px}
+  .first{display:block;text-align:center;--w:min(68vw,290px)}
+  .logo img{width:min(76vw,340px);margin-inline:auto}
+  .slogan{margin-top:16px}
+  .stores{justify-content:center;margin-top:26px}
+  .first .pic{margin-top:36px}
+  .day{justify-content:center;text-align:left}
   .row3{flex-wrap:wrap;gap:32px 14px;--w:min(43vw,250px)}
   .row3 figure:nth-child(2){--w:min(70vw,290px);order:-1;margin-inline:15%}
   .read{align-items:start;grid-template-columns:1fr 1fr;gap:44px 14px;--w:min(42vw,250px)}
@@ -276,7 +277,7 @@ footer .links a:hover{text-decoration:underline}
   .faq,.notes{grid-template-columns:1fr}.faq h2{padding:0}
 }
 @media(max-width:600px){
-  .hero header{font-size:.875rem;text-align:right}.hero header span{text-wrap:balance}
+  .stores li{flex:0 1 172px}.stores li>*{min-width:0;padding-inline:16px;font-size:1.125rem;white-space:nowrap}
   .day{gap:14px}.day .sw{zoom:.86}
 }
 @keyframes drop{0%{transform:translate(-14cqw,-16cqw) rotate(-8deg)}35%{transform:translate(-12cqw,1cqw) rotate(-5deg)}65%{transform:translate(9cqw,6cqw) rotate(5deg)}100%{transform:translate(12cqw,24cqw) rotate(8deg)}}
@@ -292,12 +293,18 @@ footer .links a:hover{text-decoration:underline}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
-  <section class="hero dn" id="top">
-    <header class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">OakShelf</a><span>Coming soon to Google Play</span></header>
+  <section class="hero" id="top">
     <div class="wrap first">
-      <div class="say"><h1>Where reading feels&nbsp;easy</h1><p class="lead">Too many reading apps start with folders and menus. OakShelf is a simple ebook reader that starts with your book.</p></div>
-      <div class="pic"><span class="phone"><img src="img/home.webp" alt="OakShelf home screen: the current book, favorites and recently added books" width="720" height="1600" fetchpriority="high"><img class="night" src="img/home-dark.webp" alt="" width="720" height="1600"><img class="pop" src="img/continue.webp" alt="The book you are reading: cover, chapter, progress and a Continue button" width="900" height="494"><img class="pop late" src="img/continue-dark.webp" alt="" width="900" height="494"><label class="spot" for="night" aria-hidden="true"></label></span></div>
-      <div class="day"><span class="sw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg><input type="checkbox" role="switch" id="night" aria-label="Dark theme"></span>Day or night, one tap. Try it.</div>
+      <div><h1 class="logo"><img src="img/logo.svg" alt="OakShelf" width="3356" height="629"></h1><p class="slogan">Where reading feels easy</p>
+        <ul class="stores"><li><span><small>Coming soon</small>Google Play</span></li><li><span><small>Coming soon</small>App Store</span></li></ul></div>
+      <div class="pic"><span class="phone"><img src="img/home.webp" alt="OakShelf home screen: the current book, favorites and recently added books" width="720" height="1600" fetchpriority="high"></span></div>
+    </div>
+  </section>
+
+  <section class="dn" id="home">
+    <div class="wrap split">
+      <div><h2>Open it. Keep&nbsp;reading.</h2><p class="lead">Too many reading apps start with folders, menus and settings. OakShelf starts with your book.</p><div class="day"><span class="sw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg><input type="checkbox" role="switch" id="night" aria-label="Dark theme"></span>Day or night, one tap. Try it.</div></div>
+      <div class="pic"><span class="phone"><img src="img/home.webp" alt="" width="720" height="1600" loading="lazy"><img class="night" src="img/home-dark.webp" alt="" width="720" height="1600" loading="lazy"><img class="pop" src="img/continue.webp" alt="The book you are reading at the top of the home screen: cover, chapter, progress and a Continue button" width="900" height="494" loading="lazy"><img class="pop late" src="img/continue-dark.webp" alt="" width="900" height="494" loading="lazy"><label class="spot" for="night" aria-hidden="true"></label></span></div>
     </div>
   </section>
 
@@ -366,7 +373,7 @@ footer .links a:hover{text-decoration:underline}
       <details><summary>Which files does it open?</summary><p>EPUB, TXT, PDF, MOBI, AZW3, FB2, CBZ and ZIP, as long as they have no DRM.</p></details>
       <details><summary>Is it free?</summary><p>Yes, supported by ads outside the reading page. OakShelf Pro is a one-time purchase that removes them.</p></details>
       <details><summary>Do I need an account or a connection?</summary><p>Not for reading. Books stay on your device. Sync is optional and uses your own Google Drive.</p></details>
-      <details><summary>When can I install it?</summary><p>It is being prepared for Google Play now. The link will appear on this page.</p></details>
+      <details><summary>When can I install it?</summary><p>It is coming to Google Play and the App Store. The links will appear on this page.</p></details>
       </div>
     </div>
   </section>
@@ -378,7 +385,7 @@ footer .links a:hover{text-decoration:underline}
     <div class="notes">
       <p><b>Books on this page</b>A sample library in the public domain. OakShelf does not sell or supply books.</p>
       <p><b>Translations</b>Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0).</p>
-      <p><b>Trademarks</b>Google Play, Google Drive and Android are trademarks of Google LLC. OakShelf is not affiliated with calibre.</p>
+      <p><b>Trademarks</b>Google Play, Google Drive and Android are trademarks of Google LLC. App Store is a trademark of Apple Inc. OakShelf is not affiliated with calibre.</p>
     </div>
     <p class="copy">© 2026 OakShelf</p>
   </div>
