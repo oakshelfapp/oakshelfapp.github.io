@@ -78,49 +78,33 @@ section{padding:var(--pad) var(--gut);--w:clamp(250px,25vw,318px)}
 .lead{margin-top:16px;max-width:28em;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);color:var(--soft);text-wrap:balance}
 .mid{text-align:center}.mid .lead{margin-inline:auto;max-width:36em}
 .split{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(36px,5vw,72px)}
-.split.flip2{grid-template-columns:auto 1fr;gap:clamp(40px,6vw,88px)}.flip2 .two{--w:clamp(200px,20.5vw,268px)}
+.split .two{--w:clamp(200px,21vw,272px)}
 .pic{display:flex;justify-content:center;gap:clamp(14px,2vw,28px)}
-.cut{padding-bottom:0;overflow:clip}
-.cut .phone{padding-bottom:0;border-radius:calc(var(--w)*.145) calc(var(--w)*.145) 0 0;overflow:hidden}
-.cut .phone>img{border-radius:calc(var(--w)*.122) calc(var(--w)*.122) 0 0}
 
 .hero{background:linear-gradient(#F8F4EE,#EFE4D5);padding-block:0;overflow:hidden;text-align:center}
 .hero header{display:flex;justify-content:center;padding-block:16px}
 h1{margin-top:clamp(20px,4.5vh,52px);font-size:clamp(2.75rem,1.4rem + 5.2vw,5.5rem);line-height:1.02;letter-spacing:-.045em}
 .hero .lead{margin:16px auto 0}
-.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:clamp(24px,4vh,36px) auto 0;padding:0;list-style:none}
-.go a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 14px;border-radius:22px;background:#fff;box-shadow:0 1px 2px #3a251414;font-weight:500;font-size:.9375rem;text-decoration:none;transition:background-color .15s,color .15s}
-.go .i{width:19px;height:19px;color:var(--accent)}
-.go a:hover{background:var(--ink);color:#fff}.go a:hover .i{color:inherit}
 .trio{--w:clamp(236px,24vw,316px);display:flex;justify-content:center;align-items:flex-start;height:calc(var(--w)*1.36);margin-top:clamp(36px,6vh,60px)}
 .trio .phone{z-index:1}
 .trio .phone:nth-child(odd){z-index:0;margin-top:calc(var(--w)*.2);--w:clamp(210px,21vw,280px)}
 .trio .phone:first-child{margin-right:clamp(-34px,2.6vw,38px)}
 .trio .phone:last-child{margin-left:clamp(-34px,2.6vw,38px)}
 
-.parts{position:sticky;top:0;z-index:5;background:#ffffffe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.parts ul{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:0 calc(var(--gut) - 10px);list-style:none;overflow-x:auto;scrollbar-width:none}
-.parts ul::-webkit-scrollbar{display:none}
-.parts li{flex:none}.parts li:first-child{margin-left:auto}.parts li:last-child{margin-right:auto}
-.parts a{display:flex;align-items:center;min-height:48px;padding:0 10px;white-space:nowrap;font-size:.875rem;font-weight:500;color:var(--soft);text-decoration:none;box-shadow:inset 0 0 0 transparent}
-.parts a:hover{color:var(--ink)}
-.parts a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
-.parts a:focus-visible{outline-offset:-4px}
-.js .parts{position:fixed;inset:0 0 auto;transition:transform .25s,visibility 0s}
-.js .parts.away:not(:focus-within){transform:translateY(-100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
-
 .pop{position:absolute;left:50%;top:13.6%;width:138%;max-width:none;transform:translateX(-50%);border-radius:7%/12.5%!important;box-shadow:0 34px 60px -22px #3a25148c,0 4px 14px #3a251426}
 
+.pop{transition:opacity .3s}
 .dn{--p:#F3E3D1;background:var(--p);transition:background-color .35s,color .35s}
 .dn .lead{transition:color .35s}
-.dn .phone{margin:clamp(36px,4vw,52px) auto 0}
-.dn .night{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);opacity:0;transition:opacity .3s}
+.dn .night{position:absolute;left:calc(var(--w)*.024);top:calc(var(--w)*.024);width:calc(100% - var(--w)*.048);transition:opacity .3s}
+.dn .night,.dn .late{opacity:0}
 .dn:has(#night:checked){--p:#131110;color:#F3E9DD}
 .dn:has(#night:checked) .lead{color:#B9AA9B}
-.dn:has(#night:checked) .night{opacity:1}
+.dn:has(#night:checked) :is(.night,.late){opacity:1}
 .dn:has(#night:checked) .phone{background:#3A3029}
 .dn .spot{position:absolute;left:76%;top:2.5%;width:20%;height:7%;cursor:pointer;border-radius:99px}
-.sw{position:relative;display:inline-flex;width:112px;height:60px;margin-top:26px;border-radius:30px;background:#E6CFBA;cursor:pointer;transition:background-color .3s}
+.day{display:flex;align-items:center;gap:16px;margin-top:32px;font-weight:600}
+.sw{position:relative;display:inline-flex;width:112px;height:60px;flex:none;border-radius:30px;background:#E6CFBA;cursor:pointer;transition:background-color .3s}
 .sw::before{content:"";position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #3a251433;transition:transform .3s cubic-bezier(.3,1.3,.6,1),background-color .3s}
 .sw .i{position:relative;width:24px;height:24px;margin:18px;color:#7B4A32;transition:color .3s}
 .sw .i+.i{margin-left:10px;color:#9C7F69}
@@ -129,18 +113,19 @@ h1{margin-top:clamp(20px,4.5vh,52px);font-size:clamp(2.75rem,1.4rem + 5.2vw,5.5r
 .sw:has(:checked)::before{transform:translateX(52px);background:#EBCB91}
 .sw:has(:checked) .i{color:#8E8076}.sw:has(:checked) .i+.i{color:#2B1D10}
 
-.dark{background:#1A1613;color:#F3E9DD}.dark .lead{color:#B9AA9B}
-.dark .phone{background:#3A3029;box-shadow:0 -10px 110px 10px #e8b87e1c}
-.sand{background:#ECE5D8}
-.focus .pic{margin-top:clamp(40px,5vw,64px);gap:clamp(18px,7vw,96px)}
-figcaption{margin-top:20px;font-weight:600;text-align:center}
+.row3{display:flex;justify-content:center;gap:clamp(20px,5vw,72px);margin-top:clamp(40px,5vw,64px);--w:clamp(210px,22vw,276px)}
+figcaption{margin-top:20px;font-weight:600;text-align:center;text-wrap:balance}
+figcaption span{display:block;font-weight:400}
+figure{width:var(--w)}
+.pale{background:#F5F0E9}
+.row3 figure:last-child .phone{background:#3A3029}
 
 /* The reading page, laid out in cqw from the app at 1080 px. */
 .page{--fs:18;--ff:Inter;container-type:inline-size;display:block;position:relative;aspect-ratio:1080/2400;overflow:hidden;background:var(--p);color:var(--t);font-family:Jakarta,system-ui,sans-serif;text-align:left;transition:background-color .3s,color .3s}
-.aa,.dusk{--p:#CBC5B3;--t:#271D12;--a:#683A0D}
-.aa{background:color-mix(in srgb,var(--p) 88%,var(--mix,#fff));color:var(--t);transition:background-color .3s,color .3s;--w:min(380px,100%)}
+.aa{--p:#CBC5B3;--t:#271D12;--a:#683A0D}
+.aa{background:color-mix(in srgb,var(--p) 88%,var(--mix,#fff));color:var(--t);transition:background-color .3s,color .3s}
 .aa .lead{color:inherit;opacity:.8}
-.aa .phone{--w:min(372px,86vw);background:color-mix(in srgb,var(--t) 18%,#17110D);user-select:none;-webkit-user-select:none}
+.aa .phone{background:color-mix(in srgb,var(--t) 18%,#17110D);user-select:none;-webkit-user-select:none}
 .body{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:33cqw 5.8cqw 24cqw;font:calc(var(--fs)*.2431cqw)/1.6 var(--ff),system-ui,sans-serif;cursor:pointer;touch-action:pan-y}
 .body::-webkit-scrollbar{display:none}
 .body b{display:block;margin-bottom:1.55em;font-size:1.75em;line-height:1.2;font-weight:700}
@@ -203,8 +188,10 @@ figcaption{margin-top:20px;font-weight:600;text-align:center}
 .seg label+label{border-left:1px solid color-mix(in srgb,var(--t) 45%,transparent)}
 .seg label:has(:checked){background:color-mix(in srgb,var(--a) 22%,transparent)}
 .seg .i{width:4.4cqw;height:4.4cqw}
+.read{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(36px,4.5vw,60px);--w:clamp(180px,20vw,244px)}
+.read .try{order:0;--w:clamp(300px,31vw,356px);width:var(--w)}.read .one{order:-1}.read .turn{order:1}
 .dim{position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
-.hint{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-weight:600}
+.hint{display:flex;align-items:center;justify-content:center;gap:10px}
 .hint .i{width:22px;height:22px}
 
 .blue{background:#DCE4E9}
@@ -227,33 +214,23 @@ figcaption{margin-top:20px;font-weight:600;text-align:center}
 .fly{position:absolute;left:47cqw;top:11cqw;width:5.4cqw!important;border-radius:.5cqw;box-shadow:0 1cqw 2cqw -.6cqw #22333d99;animation:fly 9s linear infinite;animation-delay:var(--d)}
 @keyframes fly{0%{transform:translate(1cqw,4cqw) rotate(-8deg)}22%{transform:translate(6cqw,-6cqw) rotate(-5deg)}48%{transform:translate(16cqw,-10.5cqw)}74%{transform:translate(26cqw,-7cqw) rotate(5deg)}100%{transform:translate(35cqw,3cqw) rotate(8deg)}}
 
-.gold{background:#F1E3CA}
-.dusk{--p:#2B2119;--t:#CDB79C}
-.pair{text-align:left;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;--w:clamp(128px,12.4vw,164px)}
-.tab{container-type:inline-size;flex:none;width:clamp(220px,24vw,326px);padding:clamp(9px,1vw,13px);border-radius:clamp(20px,2.2vw,28px);background:#17110D;box-shadow:inset 0 0 0 1px #ffffff2b,0 40px 70px -34px #3a251480}
-.tab div{aspect-ratio:3/3.9;padding:9cqw 9cqw 0;overflow:hidden;border-radius:clamp(12px,1.4vw,17px);background:var(--p);color:var(--t);font:4.1cqw/1.62 Inter,system-ui,sans-serif}
-.pair .phone{margin-left:calc(var(--w)*-.13);margin-bottom:-26px;box-shadow:inset 0 0 0 1px #ffffff2b,0 0 0 6px #F1E3CA,0 40px 70px -30px #3a2514a0}
-.pair .page p{padding:14cqw 7cqw 0;font:5.4cqw/1.62 Inter,system-ui,sans-serif}
-.pair small{display:block;margin-bottom:1.1em;font:500 .8em/1.3 Jakarta,system-ui,sans-serif;opacity:.75}
-.pair mark{color:#FFF1D6;background:#7a6114;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.pro{white-space:nowrap}
-
-.pale{background:#F5F0E9}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:clamp(36px,4.5vw,60px);text-align:left}
-.tool p{margin-top:4px;color:var(--soft)}
-.tool h3{margin-top:22px}
-.tool>div{position:relative;height:300px;padding:30px 78px 0 28px;overflow:hidden;border-radius:26px;background:#CBC5B3;color:#271D12;font:17px/1.62 Inter,system-ui,sans-serif}
-.kit{position:absolute;right:14px;top:26px;display:grid;padding:4px;border-radius:26px;background:#C2BCAA;box-shadow:0 4px 12px -4px #271d1266}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:28px;text-align:left}
+.sub{text-wrap:balance;margin-top:clamp(56px,6.5vw,92px);font-size:clamp(1.5rem,1.2rem + 1.2vw,2.125rem);line-height:1.15;letter-spacing:-.035em}
+.tool p{margin-top:4px;opacity:.8}
+.tool h4{margin:22px 0 0;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.tool>div{position:relative;height:300px;padding:30px 78px 0 28px;overflow:hidden;border-radius:26px;background:var(--p);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 13%,transparent);transition:background-color .3s;font:17px/1.62 Inter,system-ui,sans-serif}
+.kit{position:absolute;right:14px;top:26px;display:grid;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--p) 93%,var(--t));box-shadow:0 4px 12px -4px #0006}
 .kit span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
-.kit span.on{background:#AFA38F;box-shadow:inset 0 0 0 2px #683A0D}
+.kit span.on{background:color-mix(in srgb,var(--a) 24%,var(--p));box-shadow:inset 0 0 0 2px var(--a)}
 .kit svg{width:23px;height:23px}
 .kit .ink{fill:#F5EA1D}
-.hl{padding:.1em 0;border-radius:3px;background:linear-gradient(#CFC23A,#CFC23A) 0/100% 100% no-repeat;box-decoration-break:slice}
-.un{text-decoration:underline dashed #683A0D 1.5px;text-underline-offset:5px}
-.sel{background:#A89780;border-radius:3px;padding:.1em .12em;margin:0 -.12em}
-.box{position:absolute;left:14px;right:14px;bottom:14px;padding:15px 18px;border-radius:18px;background:#C2BCAA;box-shadow:0 10px 22px -8px #271d1280;font:500 .9375rem/1.4 Jakarta,system-ui,sans-serif}
-.box small{display:block;font-size:.8125rem;font-weight:400;color:#544A3D}
-.box em{font-style:normal;color:#683A0D}
+.hl{padding:.1em 0;border-radius:3px;background:linear-gradient(var(--hl,#CFC23A),var(--hl,#CFC23A)) 0/100% 100% no-repeat;box-decoration-break:slice}
+.low{--hl:#6E5712}.low .kit .ink{fill:#C9B92A}
+.un{text-decoration:underline dashed var(--a) 1.5px;text-underline-offset:5px}
+.sel{background:color-mix(in srgb,var(--a) 36%,var(--p));border-radius:3px;padding:.1em .12em;margin:0 -.12em}
+.box{position:absolute;left:14px;right:14px;bottom:14px;padding:15px 18px;border-radius:18px;background:color-mix(in srgb,var(--p) 92%,var(--t));box-shadow:0 10px 22px -8px #0008;font:500 .9375rem/1.4 Jakarta,system-ui,sans-serif}
+.box small{display:block;font-size:.8125rem;font-weight:400;opacity:.85}
+.box em{font-style:normal;color:var(--a)}
 .box .r{display:flex;justify-content:space-between;margin-top:8px}
 
 .faq{max-width:720px;margin-inline:auto}
@@ -272,6 +249,7 @@ footer .links a{display:flex;align-items:center;min-height:44px}
 footer p{margin-top:10px;max-width:72em}
 
 @media(max-width:900px){
+  .split .two{--w:min(43vw,250px)}
   section{--w:min(70vw,290px)}
   .split{grid-template-columns:1fr;gap:44px;text-align:center;justify-items:center}
   .split .pic{order:1;width:100%}
@@ -280,16 +258,16 @@ footer p{margin-top:10px;max-width:72em}
   .trio .phone:first-child{margin-right:-44px}.trio .phone:last-child{margin-left:-44px}
   .pop{width:122%}
   .two{--w:min(43vw,250px)}
-  .focus .pic{gap:14px}
-  .go{gap:8px}.go a{padding:0 14px 0 11px;font-size:.875rem;gap:7px}
-  .parts li:first-child{margin-left:0}
+  .day{justify-content:center;text-align:left}
+  .row3{flex-wrap:wrap;gap:32px 14px;--w:min(43vw,250px)}
+  .row3 figure:nth-child(2){--w:min(70vw,290px);order:-1;margin-inline:15%}
+  .read{align-items:start;grid-template-columns:1fr 1fr;gap:44px 14px;--w:min(42vw,250px)}
+  .read .try{grid-column:1/-1;order:-2;--w:min(340px,88vw)}
   .scene{height:auto;padding-bottom:0}
-  .split.flip2{grid-template-columns:1fr;gap:44px}.flip2 .two{--w:min(43vw,250px)}
   .laptop{position:relative;bottom:auto;width:100cqw}
   .link .phone{--w:62cqw;position:relative;right:auto;margin:20cqw auto 0}
   .arc{display:none}
   .fly{left:45.500cqw;top:calc(100% - 62cqw*2.222 - 20cqw);width:9cqw!important;animation-name:drop}
-  .tab{width:min(60vw,400px)}.pair{--w:min(33vw,220px);justify-content:center}
   .tools{grid-template-columns:minmax(0,420px);justify-content:center;gap:40px}
 }
 @keyframes drop{0%{transform:translate(-14cqw,-16cqw) rotate(-8deg)}35%{transform:translate(-12cqw,1cqw) rotate(-5deg)}65%{transform:translate(9cqw,6cqw) rotate(5deg)}100%{transform:translate(12cqw,24cqw) rotate(8deg)}}
@@ -310,57 +288,42 @@ footer p{margin-top:10px;max-width:72em}
     <header><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">OakShelf</a></header>
     <h1>Where reading feels easy</h1>
     <p class="lead">A simple ebook reader. Coming soon to Google Play.</p>
-    <ul class="go"><li><a href="#continue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg>Keep reading</a></li><li><a href="#day-night"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg>Day and night</a></li><li><a href="#library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h4v15h-4zM8.500 4.500h4v15h-4zM14 6l3.800-1 3.700 14-3.800 1z"/></svg>Library</a></li><li><a href="#private"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>Private shelves</a></li><li><a href="#focus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Focus</a></li><li><a href="#look"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18 5-12.500L13 18M4.700 14h6.600"/><circle cx="17.700" cy="14.700" r="3.300"/><path d="M21 11.400V18"/></svg>Aa</a></li><li><a href="#chapters"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-5.500 5.500L12 6l5.500 5.500"/></svg>Next chapter</a></li><li><a href="#calibre"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.500 19.500h19"/></svg>Calibre</a></li><li><a href="#sync"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.700M20 4v4.700h-4.700M20 12a8 8 0 0 1-13.700 5.600L4 15.300M4 20v-4.700h4.700"/></svg>Sync</a></li><li><a href="#tools"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg>Three tools</a></li></ul>
     <div class="trio">
       <span class="phone"><img src="img/scroll.webp" alt="A reading page with nothing on it but the text" width="720" height="1600"></span>
       <span class="phone"><img src="img/home.webp" alt="OakShelf home screen: the current book with a Continue button, favorites and recently added books" width="720" height="1600" fetchpriority="high"></span>
-      <span class="phone"><img src="img/books.webp" alt="All books, shown as a grid of covers" width="720" height="1600"></span>
+      <span class="phone"><img src="img/book.webp" alt="The page of a book: cover, progress, Continue reading, shelf and genres" width="720" height="1600"></span>
     </div>
   </section>
 
-  <nav class="parts away" aria-label="On this page"><ul><li><a href="#continue">Keep reading</a></li><li><a href="#day-night">Day and night</a></li><li><a href="#library">Library</a></li><li><a href="#private">Private shelves</a></li><li><a href="#focus">Focus</a></li><li><a href="#look">Aa</a></li><li><a href="#chapters">Next chapter</a></li><li><a href="#calibre">Calibre</a></li><li><a href="#sync">Sync</a></li><li><a href="#tools">Three tools</a></li></ul></nav>
-
-  <section id="continue">
+  <section class="dn" id="home">
     <div class="wrap split">
-      <div><h2>Open it. Keep&nbsp;reading.</h2><p class="lead">Too many reading apps start with folders, menus and settings. OakShelf starts with your book.</p></div>
-      <div class="pic"><span class="phone"><img src="img/home.webp" alt="" width="720" height="1600" loading="lazy"><img class="pop" src="img/continue.webp" alt="The book you are reading at the top of the home screen: cover, chapter, progress and a Continue button" width="900" height="494" loading="lazy"></span></div>
+      <div><h2>Open it. Keep&nbsp;reading.</h2><p class="lead">Too many reading apps start with folders, menus and settings. OakShelf starts with your book.</p><div class="day"><span class="sw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg><input type="checkbox" role="switch" id="night" aria-label="Dark theme"></span>Day or night, one tap. Try it.</div></div>
+      <div class="pic"><span class="phone"><img src="img/home.webp" alt="" width="720" height="1600" loading="lazy"><img class="night" src="img/home-dark.webp" alt="" width="720" height="1600" loading="lazy"><img class="pop" src="img/continue.webp" alt="The book you are reading at the top of the home screen: cover, chapter, progress and a Continue button" width="900" height="494" loading="lazy"><img class="pop late" src="img/continue-dark.webp" alt="" width="900" height="494" loading="lazy"><label class="spot" for="night" aria-hidden="true"></label></span></div>
     </div>
   </section>
 
-  <section class="dn mid cut" id="day-night">
-    <h2>Light by day. Gentle by night.</h2>
-    <p class="lead">One switch on the home screen. Try it.</p>
-    <span class="sw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.3A8 8 0 1 1 9.7 4.5a6.5 6.5 0 0 0 9.8 9.8z"/></svg><input type="checkbox" role="switch" id="night" aria-label="Dark theme"></span>
-    <span class="phone" style="height:calc(var(--w)*1.62)"><img src="img/home.webp" alt="The home screen in the light look" width="720" height="1600" loading="lazy"><img class="night" src="img/home-dark.webp" alt="" width="720" height="1600" loading="lazy"><label class="spot" for="night" aria-hidden="true"></label></span>
-  </section>
-
-  <section id="library">
-    <div class="wrap split flip2">
-      <div class="pic two"><span class="phone"><img src="img/library.webp" alt="Library: search, all books, and three shelves with their covers" width="720" height="1600" loading="lazy"></span><span class="phone"><img src="img/books.webp" alt="All books as a grid of covers with reading progress" width="720" height="1600" loading="lazy"></span></div>
-      <div><h2>Every book on&nbsp;its shelf.</h2><p class="lead">Your shelves, your covers, one search. Nothing to learn.</p></div>
+  <section class="mid" id="library">
+    <h2>Every book on its shelf.</h2>
+    <p class="lead">A shelf for anything you like. Private shelves stay out of Home and search.</p>
+    <div class="row3">
+      <figure><span class="phone"><img src="img/library.webp" alt="Library: search, all books, and three shelves with their covers" width="720" height="1600" loading="lazy"></span><figcaption>Your shelves</figcaption></figure>
+      <figure><span class="phone"><img src="img/shelf.webp" alt="Inside a shelf: each book with its cover, title, author, current chapter and progress" width="720" height="1600" loading="lazy"></span><figcaption>Inside a shelf</figcaption></figure>
+      <figure><span class="phone"><img src="img/private.webp" alt="Private shelves, with a lock button at the top" width="720" height="1600" loading="lazy"></span><figcaption>Private, behind your PIN</figcaption></figure>
     </div>
   </section>
 
-  <section class="dark cut" id="private">
+  <section class="pale" id="book">
     <div class="wrap split">
-      <div><h2>Some books are just for&nbsp;you.</h2><p class="lead">Private shelves stay out of Home and search. They open with your PIN or fingerprint.</p></div>
-      <div class="pic"><span class="phone"><img src="img/private.webp" alt="Private shelves with a lock button at the top" width="720" height="1040" loading="lazy"></span></div>
+      <div><h2>One page for each&nbsp;book.</h2><p class="lead">Your progress, its shelf, its story. Long contents come in pages, so no chapter is far away.</p></div>
+      <div class="pic two"><span class="phone"><img src="img/book.webp" alt="The page of a book: cover, progress, Continue reading, shelf, genres and a short description" width="720" height="1600" loading="lazy"></span><span class="phone"><img src="img/contents.webp" alt="The contents of a very long book, split into numbered pages, with the current chapter marked" width="720" height="1600" loading="lazy"></span></div>
     </div>
   </section>
 
-  <section class="sand mid focus" id="focus">
+  <section class="aa mid" id="reading">
     <h2>Nothing but the words.</h2>
-    <p class="lead">Tap the page and both bars are gone.</p>
-    <div class="pic two">
-      <figure><span class="phone"><img src="img/scroll.webp" alt="A chapter in Scroll with both bars hidden" width="720" height="1600" loading="lazy"></span><figcaption>Scroll</figcaption></figure>
-      <figure><span class="phone"><img src="img/pages.webp" alt="The same chapter in Pages with both bars hidden and the pages left at the bottom" width="720" height="1600" loading="lazy"></span><figcaption>Pages</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="aa" id="look">
-    <div class="wrap split">
-      <div><h2>Make the page yours.</h2><p class="lead">Color, size, font, scroll or pages. All in one place, just like in the app.</p><p class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.500V5.300a1.800 1.800 0 0 1 3.600 0v5l4.700 1c1.200.300 2 1.300 1.800 2.500l-.600 4a3.500 3.500 0 0 1-3.500 3h-2.700a3.500 3.500 0 0 1-2.800-1.400L5.800 15.300a1.600 1.600 0 0 1 2.400-2.100L9 14z"/></svg>Press anything on the phone</p></div>
-      <div class="pic"><div class="phone"><div class="page sheet-on" id="page">
+    <p class="lead">Tap the page and the bars are gone. Color, size and font are yours.</p>
+    <div class="wrap read">
+      <figure class="try"><div class="phone"><div class="page sheet-on" id="page">
         <div class="body" id="body"><div class="cols" id="cols"><b>Dulce Domum</b><p>The sheep ran huddling together against the hurdles, blowing out thin nostrils and stamping with delicate forefeet, their heads thrown back and a light steam rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter. They were returning across country after a long day’s outing with Otter, hunting and exploring on the wide uplands where certain streams tributary to their own River had their first small beginnings; and the shades of the short winter day were closing in on them, and they had still some distance to go. Plodding at random across the plough, they had heard the sheep and had made for them; and now, leading from the sheep-pen, they found a beaten track that made walking a lighter business, and responded, moreover, to that small inquiring something which all animals carry inside them, saying unmistakably, “Yes, quite right; <i>this</i> leads home!”</p><p>“It looks as if we were coming to a village,” said the Mole somewhat dubiously, slackening his pace, as the track, that had in time become a path and then had developed into a lane, now handed them over to the charge of a well-metalled road. The animals did not hold with villages, and their own highways, thickly frequented as they were, took an independent course, regardless of church, post-office, or public-house.</p><p>“Oh, never mind!” said the Rat. “At this season of the year they’re all safe indoors by this time, sitting round the fire; men, women, and children, dogs and cats and all. We shall slip through all right, without any bother or unpleasantness, and we can have a look at them through their windows if you like, and see what they’re doing.”</p><p>The rapid nightfall of mid-December had quite beset the little village as they approached it on soft feet over a first thin fall of powdery snow. Little was visible but squares of a dusky orange-red on either side of the street, where the firelight or lamplight of each cottage overflowed through the casements into the dark world without. Most of the low latticed windows were innocent of blinds, and to the lookers-in from outside, the inmates, gathered round the tea-table, absorbed in handiwork, or talking with laughter and gesture, had each that happy grace which is the last thing the skilled actor shall capture—the natural grace which goes with perfect unconsciousness of observation.</p><p>Moving at will from one theatre to another, the two spectators, so far from home themselves, had something of wistfulness in their eyes as they watched a cat being stroked, a sleepy child picked up and huddled off to bed, or a tired man stretch and knock out his pipe on the end of a smouldering log.</p></div></div>
         <div class="name" aria-hidden="true"><span>Dulce Domum</span></div>
         <div class="left" aria-hidden="true"><span id="left"></span></div>
@@ -374,14 +337,15 @@ footer p{margin-top:10px;max-width:72em}
           <div class="line"><span>Reading style</span><span class="seg" role="radiogroup" aria-label="Reading style"><label><input type="radio" name="style" value="scroll" checked><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.500 8.500 8 5l3.500 3.500M16 5v14m-3.500-3.500L16 19l3.500-3.500"/></svg>Scroll</label><label><input type="radio" name="style" value="pages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Pages</label></span></div>
         </div>
         <div class="dim"></div>
-      </div></div></div>
+      </div></div><figcaption class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.500V5.300a1.800 1.800 0 0 1 3.600 0v5l4.700 1c1.200.300 2 1.300 1.800 2.500l-.600 4a3.500 3.500 0 0 1-3.500 3h-2.700a3.500 3.500 0 0 1-2.800-1.400L5.800 15.300a1.600 1.600 0 0 1 2.400-2.100L9 14z"/></svg>Press anything on this phone</figcaption></figure>
+      <figure class="one"><span class="phone"><video id="clip" src="img/next-chapter.mp4" poster="img/next-chapter.webp" width="432" height="960" muted loop playsinline preload="none" aria-label="A thumb pulls up at the end of a chapter and the next chapter opens"></video></span><figcaption>Scroll <span>Pull up for the next chapter.</span></figcaption></figure>
+      <figure class="turn"><span class="phone"><img src="img/pages.webp" alt="A chapter in Pages with both bars hidden and the pages left at the bottom" width="720" height="1600" loading="lazy"></span><figcaption>Pages <span>Turn them like a book.</span></figcaption></figure>
     </div>
-  </section>
-
-  <section id="chapters">
-    <div class="wrap split">
-      <div><h2>One thumb.<br>Chapter after chapter.</h2><p class="lead">Reach the end, pull up, and the next chapter is there.</p></div>
-      <div class="pic"><span class="phone"><video id="clip" src="img/next-chapter.mp4" poster="img/next-chapter.webp" width="432" height="960" muted loop playsinline preload="none" aria-label="A thumb pulls up at the end of a chapter and the next chapter opens"></video></span></div>
+    <h3 class="sub">Three tools at the edge of the page.</h3>
+    <div class="wrap tools">
+      <div class="tool"><div>stamping with <span class="hl">delicate forefeet, their heads thrown back and a light steam</span> rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter.<span class="kit" aria-hidden="true"><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span></div><h4>Highlight</h4><p>Draw across the words.</p></div>
+      <div class="tool"><div>They were returning across country after a <span class="un">long day’s outing</span> with Otter, hunting and exploring on the wide uplands where certain streams tributary to their own River had their first small beginnings<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>long day’s outing</small>My favorite bit. Home at last.</span></div><h4>Note</h4><p>Leave a thought right there.</p></div>
+      <div class="tool"><div>and the shades of the short <span class="sel">winter</span> day were closing in on them, and they had still some distance to go. Plodding at random across the plough, they had heard the sheep<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>winter · <em>Noun</em></small>invierno<small class="r"><span>English → Spanish</span><span>Wiktionary</span></small></span></div><h4>Translate</h4><p>Tap a word, see its meaning.</p></div>
     </div>
   </section>
 
@@ -389,31 +353,11 @@ footer p{margin-top:10px;max-width:72em}
     <h2>Your Calibre library, on&nbsp;your phone.</h2>
     <p class="lead">Pick books from your computer over home Wi-Fi. No cable.</p>
     <div class="wrap link"><div class="scene">
-      <div class="laptop" role="img" aria-label="A computer showing a library of book covers, three of them picked"><div class="screen"><div class="lib"><i></i><div><span class=on><img src="img/covers/willows.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/treasure.webp" alt="" width="240" height="360" loading="lazy"></span><span class=on><img src="img/covers/pride.webp" alt="" width="240" height="360" loading="lazy"></span><span class=on><img src="img/covers/wild.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/hound.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/time.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/moby.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/frankenstein.webp" alt="" width="240" height="360" loading="lazy"></span></div></div></div><div class="base"></div></div>
+      <div class="laptop" role="img" aria-label="A computer showing a library of book covers, three of them picked"><div class="screen"><div class="lib"><i></i><div><span class=on><img src="img/covers/hound.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/alice.webp" alt="" width="240" height="360" loading="lazy"></span><span class=on><img src="img/covers/pride.webp" alt="" width="240" height="360" loading="lazy"></span><span class=on><img src="img/covers/willows.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/treasure.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/nights.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/musketeers.webp" alt="" width="240" height="360" loading="lazy"></span><span><img src="img/covers/garden.webp" alt="" width="240" height="360" loading="lazy"></span></div></div></div><div class="base"></div></div>
       <svg class="arc" viewBox="0 0 38 15" aria-hidden="true"><path d="M1 13C7 1 27-3 36 9"/></svg>
-      <img src="img/covers/willows.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-1.5s"><img src="img/covers/pride.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-4.5s"><img src="img/covers/wild.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-7.5s">
+      <img src="img/covers/willows.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-1.5s"><img src="img/covers/pride.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-4.5s"><img src="img/covers/hound.webp" alt="" width="240" height="360" loading="lazy" class="fly" style="--d:-7.5s">
       <span class="phone"><img src="img/calibre.webp" alt="The same library open in OakShelf, with three books chosen and an Add button" width="720" height="1600" loading="lazy"></span>
     </div></div>
-  </section>
-
-  <section id="sync" class="gold">
-    <div class="wrap split">
-      <div><h2>Change devices. Keep your&nbsp;page.</h2><p class="lead">Books, place and highlights sync by themselves, through your own Google Drive. <span class="pro">Part of OakShelf Pro.</span></p></div>
-      <div class="pair dusk" role="img" aria-label="A tablet and a phone open at the same line of the same book, with the same highlight">
-        <div class="tab"><div><small>Dulce Domum</small>But ere he closed his eyes he let them wander round his old room, mellow in the glow of the firelight that played or rested on familiar and friendly things <mark>which had long been unconsciously a part of him</mark>, and now smilingly received him back, without rancour. He was now in just the frame of mind that the tactful Rat had quietly worked to bring about in him. He saw clearly how plain and simple—how narrow, even—it all was; but clearly, too, how much it all meant to him, and the special value of some such anchorage in one’s existence. He did not at all want to abandon the new life and its splendid spaces.</div></div>
-        <div class="phone"><div class="page"><p><small>Dulce Domum</small>But ere he closed his eyes he let them wander round his old room, mellow in the glow of the firelight that played or rested on familiar and friendly things <mark>which had long been unconsciously a part of him</mark>, and now smilingly received him back, without rancour. He was now in just the frame of mind that the tactful Rat had quietly worked to bring about in him. He saw clearly how plain and simple—how narrow, even—it all was; but clearly, too, how much it all meant to him, and the special value of some such anchorage in one’s existence. He did not at all want to abandon the new life and its splendid spaces.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pale mid" id="tools">
-    <h2>Three tools. That’s all.</h2>
-    <p class="lead">They sit at the edge of the page, one tap away.</p>
-    <div class="wrap tools">
-      <div class="tool"><div>stamping with <span class="hl">delicate forefeet, their heads thrown back and a light steam</span> rising from the crowded sheep-pen into the frosty air, as the two animals hastened by in high spirits, with much chatter and laughter.<span class="kit" aria-hidden="true"><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span></div><h3>Highlight</h3><p>Draw across the words.</p></div>
-      <div class="tool"><div>They were returning across country after a <span class="un">long day’s outing</span> with Otter, hunting and exploring on the wide uplands where certain streams tributary to their own River had their first small beginnings<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>long day’s outing</small>My favorite bit. Home at last.</span></div><h3>Note</h3><p>Leave a thought right there.</p></div>
-      <div class="tool"><div>and the shades of the short <span class="sel">winter</span> day were closing in on them, and they had still some distance to go. Plodding at random across the plough, they had heard the sheep<span class="kit" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ink" d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6z"/><path d="M9 13.5 15.6 4l4.4 3.2-6.8 9.3H9.6zM4 20.5h11"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2.7L12 19.7l-2.8-3.2H6.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><span class=on><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg></span></span><span class="box"><small>winter · <em>Noun</em></small>invierno<small class="r"><span>English → Spanish</span><span>Wiktionary</span></small></span></div><h3>Translate</h3><p>Tap a word, see its meaning.</p></div>
-    </div>
   </section>
 
   <section id="questions">
@@ -430,7 +374,7 @@ footer p{margin-top:10px;max-width:72em}
 <footer>
   <div class="wrap">
     <div class="row"><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30" loading="lazy">OakShelf</a><div class="links"><a href="privacy.html">Privacy Policy</a><a href="mailto:oakshelf.app@gmail.com">Contact</a></div></div>
-    <p>Screens show a sample library with covers from Standard Ebooks. Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0). OakShelf is not affiliated with calibre. Google Play, Google Drive and Android are trademarks of Google LLC. © 2026 OakShelf</p>
+    <p>Screens show a sample library of public domain books. Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0). OakShelf is not affiliated with calibre. Google Play, Google Drive and Android are trademarks of Google LLC. © 2026 OakShelf</p>
   </div>
 </footer>
 <script>
@@ -438,7 +382,7 @@ footer p{margin-top:10px;max-width:72em}
   const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.documentElement.classList.add('js');
 
-  const look = $('look'), page = $('page'), text = $('body'), light = $('light'), auto = $('auto');
+  const look = $('reading'), page = $('page'), text = $('body'), light = $('light'), auto = $('auto');
   const flip = () => page.classList.contains('flip');
   let at = 0;
   const turn = to => {
@@ -461,6 +405,7 @@ footer p{margin-top:10px;max-width:72em}
     const { name, value } = e.target;
     if (name === 'theme') {
       const [p, t, a] = value.split(',');
+      look.classList.toggle('low', parseInt(p, 16) < 0x808080);
       look.style.cssText = `--p:#${p};--t:#${t};--a:#${a};--mix:${parseInt(p, 16) < 0x808080 ? '#000' : '#fff'}`;
     }
     if (name === 'font') { page.style.setProperty('--ff', value.includes(',') ? value : `"${value}"`); document.fonts.ready.then(() => turn(at)); }
@@ -483,14 +428,6 @@ footer p{margin-top:10px;max-width:72em}
   if (still) clip.controls = true;
   new IntersectionObserver(([e]) => { if (!still) e.isIntersecting ? clip.play().catch(x => { if (x.name === 'NotAllowedError') clip.controls = true; }) : clip.pause(); }, { threshold: .35 }).observe(clip);
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('seen'); o.disconnect(); } }, { threshold: .6 }).observe(document.querySelector('.tool'));
-
-  new IntersectionObserver(([e]) => document.querySelector('.parts').classList.toggle('away', e.isIntersecting)).observe($('top'));
-  const links = new Map([...document.querySelectorAll('.parts a')].map(a => [a.hash.slice(1), a])), bar = document.querySelector('.parts ul');
-  const seen = new IntersectionObserver(all => all.forEach(e => {
-    const a = links.get(e.target.id); if (!e.isIntersecting) return a.removeAttribute('aria-current');
-    a.setAttribute('aria-current', 'true'); bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
-  }), { rootMargin: '-45% 0px -55% 0px' });
-  links.forEach((a, id) => seen.observe($(id)));
 })();
 </script>
 </body>
