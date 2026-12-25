@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits | OakShelf</title>
+<meta name="description" content="The books, translations and trademarks named on the OakShelf website.">
+<link rel="canonical" href="https://oakshelfapp.github.io/credits.html">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3B94D">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Jakarta;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--ink:#1F1712;--soft:#5E5249;--line:#D9CDBC;--accent:#7B4A32;--gut:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#EFE7DA;color:var(--ink);font:1.0625rem/1.65 Jakarta,system-ui,sans-serif}
+.wrap{width:100%;max-width:1180px;margin-inline:auto}
+header,main,footer{padding-inline:var(--gut)}
+header{background:#E6DAC8;padding-block:14px}
+main{flex:1}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.02em;text-decoration:none}
+h1{margin:0;font-weight:600;font-size:clamp(2.125rem,1.5rem + 2.4vw,3.25rem);line-height:1.08;letter-spacing:-.03em;word-spacing:.05em}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.head{margin-inline:calc(var(--gut)*-1);padding:clamp(28px,4vw,56px) var(--gut) clamp(36px,4.5vw,64px);background:#E6DAC8}
+.head p{max-width:44rem;margin-top:18px;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.6}
+.head .date{margin-top:10px;font-size:1rem;color:var(--soft)}
+.go{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.cols{display:grid;grid-template-columns:200px 1fr;gap:clamp(40px,6vw,88px);padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,96px)}
+.toc{position:sticky;top:28px;align-self:start;display:grid;font-size:.9375rem;line-height:1.4}
+.toc a{padding:8px 0;color:var(--soft);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+section+section{margin-top:56px}
+h2{margin:0 0 6px;font-size:1.625rem;font-weight:600;line-height:1.25;letter-spacing:-.025em}
+section>p{max-width:42rem;margin-top:14px}
+dl{margin:18px 0 0}
+dl div{display:grid;grid-template-columns:10.5rem 1fr;gap:4px 28px;padding-block:20px;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:#43382F}
+footer{padding-block:20px max(24px,env(safe-area-inset-bottom));background:#F5F0E9;font-size:.875rem;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px}
+footer nav{display:flex;gap:clamp(18px,5vw,28px);font-size:.9375rem;font-weight:500}
+footer nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+@media(max-width:900px){
+  .cols{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  section+section{margin-top:44px}
+  dl div{grid-template-columns:1fr;padding-block:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">OakShelf</a></div></header>
+<main>
+<div class="head"><div class="wrap">
+<h1>Credits</h1>
+</div></div>
+<div class="wrap" style="padding-block:clamp(24px,3vw,44px) 64px">
+<dl style="max-width:56rem">
+<div><dt>Books in the pictures</dt><dd>A sample library in the public domain. OakShelf does not sell or supply books.</dd></div>
+<div><dt>Translations</dt><dd>Google Translate powers the translations in this app. <a href="https://cloud.google.com/translate">Learn more about Cloud Translation</a>. Dictionary meanings come from Wiktionary and WikDict (CC BY-SA 4.0).</dd></div>
+<div><dt>Trademarks</dt><dd>Google Play, Google Drive and Android are trademarks of Google LLC. App Store is a trademark of Apple Inc. OakShelf is not affiliated with calibre.</dd></div>
+</dl>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 OakShelf</span><nav aria-label="Footer"><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/credits.html">Credits</a><a href="mailto:oakshelf.app@gmail.com">Contact</a></nav></div></footer>
+</body>
+</html>
