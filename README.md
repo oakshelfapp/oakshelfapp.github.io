@@ -1,6 +1,6 @@
 # OakShelf website
 
-The site at https://oakshelfapp.github.io: plain HTML, no build step. GitHub Pages serves the root of `main`, so **every push to `main` goes live**.
+The site at https://oakshelfreader.site (https://oakshelfapp.github.io redirects there): plain HTML, no build step. GitHub Pages serves the root of `main`, so **every push to `main` goes live**.
 
 Preview: `python -m http.server 8000`, then open http://localhost:8000.
 
